@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<title>威士忌情人糖 文字圖卡版</title>
+<meta name="claude:search" content="一個用文字圖卡玩的小說式遊戲草稿。先做五題雨夜超市的心理測驗，決定你是哪一個人，再用同一個人走過碎鏡子裡的每個地方，最後選一個時空留下。每個地方都有自己的畫：酒紅色的老酒館、下雨的藍色超市、橘黃路燈的港口。手機上圖在上面、字在下面；電腦上左邊是圖、右邊是字。要用手敲門、劃火柴、擦霧、拖糖果，故事才往前走。每張卡有號碼，可以記下哪裡怪怪的。像互動小說、視覺小說的試玩版。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111417;--ac:#fff;--bb:#15181b;--bi:#fff;--mx:50;--h:0;--serif:"Noto Serif TC","PMingLiU",serif;--kai:"DFKai-SB","BiauKaiTC","Kaiti TC","Noto Serif TC",serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#8b9096;color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#app{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column}
+#bg,#bg i{position:absolute;inset:0;pointer-events:none}
+#bg{position:fixed;overflow:hidden;z-index:0;animation:in .5s}
+@keyframes in{from{opacity:0}}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible,.play:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 16px}
+header button{background:none;border:1px solid currentColor;border-radius:10px;padding:4px 14px;font-size:15px}
+header button:disabled{opacity:.35}
+#no{margin-inline:auto;font-size:14px;text-align:center;line-height:1.3}#no b{font-size:18px;display:block}
+main{position:relative;flex:1;display:flex;width:100%}
+#box{flex:1;width:min(700px,100%);margin:0 auto;padding:10px 20px 28px;display:flex;flex-direction:column;gap:16px}
+.sheet{margin-block:auto;display:flex;flex-direction:column;gap:14px;position:relative}
+.kid .sheet{margin-top:10px}
+h1{font:900 clamp(34px,8vw,54px)/1.1 var(--serif);margin:0}h2{font:700 26px/1.35 var(--serif);margin:0;text-wrap:balance}p{margin:0}
+.q{font:500 clamp(22px,4.8vw,28px)/1.65 var(--serif)}
+.c{font-size:clamp(18px,3vw,21px);line-height:1.65}.s{font-size:14px;line-height:1.6}
+#who{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;line-height:1.3}#who[hidden]{display:none}
+#who strong{font:700 17px/1.2 var(--serif)}#who i,.big i{font-style:normal;filter:blur(4px)}#who small{font-size:13px;margin-inline-start:8px}
+.seal{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:#a3142f;color:#fff;font:700 17px/1 var(--serif);-webkit-text-fill-color:#fff}
+.seal.xl{width:84px;height:84px;border-radius:16px;font-size:56px}
+.by{display:block;width:fit-content;font:500 14px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);-webkit-text-fill-color:currentColor;opacity:.86}[data-p=bar] .by{margin-inline:auto}
+.by.me{opacity:1;background:#a3142f;color:#fff;border-radius:5px;padding:0 7px}
+#acts .by.me{display:inline-block;margin-inline-end:9px;vertical-align:2px;font-size:13px}
+rt{font:700 13px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;color:#fff;-webkit-text-fill-color:#fff;background:#a3142f;border-radius:4px;padding:1px 3px;text-shadow:none}ruby{ruby-align:center;ruby-position:over}
+#acts{display:grid;gap:10px}
+#acts button{position:relative;overflow:hidden;background:var(--bb);color:var(--bi);border-radius:12px;padding:12px 18px;text-align:start;font-size:18px;line-height:1.45}
+#acts button.lite{background:none;color:inherit;border:1.5px solid currentColor}
+#acts .cap{text-align:center;font:700 19px/1.5 var(--serif)}
+.how{text-align:center;font-size:14px}
+/* 按住 */
+.hold{text-align:center!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding-block:18px!important}
+.hold i{position:absolute;inset:0;background:var(--ac);opacity:.45;transform-origin:0 50%;transform:scaleX(var(--h))}.hold span{position:relative}
+/* 動手的地方 */
+.play{position:relative;height:clamp(124px,20vh,172px);border-radius:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.play button,.slot{font:700 20px/1.3 var(--serif)}
+.drag,.shake{display:flex;align-items:center;justify-content:space-between;padding:0 6px}.shake{justify-content:center}
+.chip{background:var(--bb);color:var(--bi);border-radius:14px;padding:14px 20px;touch-action:none;position:relative;z-index:2;box-shadow:0 6px 16px #0004}
+.slot{border:2px dashed currentColor;border-radius:18px;width:46%;height:min(118px,92%);display:grid;place-items:center;text-align:center;padding:10px}
+.slot.ok{border-style:solid;background:color-mix(in srgb,var(--ac) 26%,transparent)}
+.back{transition:transform .35s}.no{animation:no .35s}@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.slide .rail{position:absolute;inset:calc(50% - 40px) 0;border-radius:40px;border:2px solid currentColor;overflow:hidden;display:grid;place-items:center;font:700 26px/1 var(--serif)}
+.slide .rail u{position:absolute;inset:0;background:var(--ac);opacity:.35;transform-origin:0 50%;transform:scaleX(var(--s,0));text-decoration:none}
+.slide .rail em{font-style:normal;margin-inline-start:96px;opacity:calc(.55 + var(--s,0)*.45);position:relative}
+.slide .chip{position:absolute;left:0;top:50%;margin-top:-34px;height:68px;min-width:92px;border-radius:40px;padding:0 16px}
+.tapn{width:100%;display:grid;place-items:center;border:2px solid currentColor!important;background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.tapn b{font:900 76px/1 var(--serif)}.tapn b.ghost{opacity:.22}.tapn b.go{animation:pop .3s}@keyframes pop{from{transform:scale(1.5);opacity:.2}}
+.wind b.go{animation:blow .7s forwards}@keyframes blow{to{transform:translate(120px,-16px);opacity:.15}}
+.knock.hit{animation:no .2s}
+.pick button{position:absolute;padding:10px 14px;background:var(--bb);color:var(--bi);transition:transform .3s,opacity .3s}
+.pick button.gone{transform:translateY(-60px) scale(.4);opacity:0;pointer-events:none}
+.shard button{clip-path:polygon(12% 0,100% 18%,82% 100%,0 74%);padding:22px 26px;background:linear-gradient(120deg,#eef3f6,#8fa2b0 45%,#f7fbff 60%,#9db0bd);color:#16212a}
+.candy button{border-radius:6px;background:linear-gradient(110deg,#d9dee3,#fff 30%,#b9c1c9 55%,#f2f5f7);color:#7d1328}
+.drop button{border-radius:60% 60% 60% 60%/75% 75% 50% 50%;background:#bfe4f5;color:#12303f}
+.wipe,.draw{overflow:hidden;border:2px solid currentColor;display:grid;place-items:center;background:#24343f;color:#fff}
+.wipe b{font:900 60px/1 var(--serif)}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .6s}
+.hint .chip,.hint.tapn,.hint button:not(.gone),.hint.hold,.hint canvas{animation:ring 1.5s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--ac)}70%,100%{box-shadow:0 0 0 18px transparent}}
+#tap{position:fixed;z-index:9;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid var(--ac);pointer-events:none;opacity:0}
+#tap.go{animation:tap .5s}@keyframes tap{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.7)}}
+.nudge button{animation:no .35s}
+/* 字的顏色跟著她寫的光 */
+.q b{font-weight:700;-webkit-text-fill-color:currentColor}
+.t-lamp{color:#ffab3d;text-shadow:0 0 22px #ff9a1f}.t-sea{color:#7db4ff;text-shadow:0 0 20px #2b6ce0}.t-night{color:#a9b3cc}
+.t-flick{color:#ffc56b;animation:flick 3.4s infinite}
+.t-fire{color:#ffb45a;text-shadow:0 0 18px #ff7a1a}.t-plum{color:#f3b2dd}.t-wine{color:#ff8b9b}.t-heel{color:#ff9fd0}.t-blue{color:#8ed2ff;text-shadow:0 0 16px #2f8fe0}
+.q .t-grad,.q .t-iris{-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text}
+.t-grad{background-image:linear-gradient(90deg,#ffb04a,#f58a86 38%,#b79bf0 70%,#7db4ff)}
+.t-iris{background-image:linear-gradient(90deg,#c21f6b,#a84b00,#23713a,#1660b8,#7b32b5)}
+.dark .t-iris{background-image:linear-gradient(90deg,#ff9ecb,#ffd479,#9be8a9,#8fd8ff,#d3b1ff)}
+@keyframes flick{0%,100%{opacity:1}8%{opacity:.62}12%{opacity:1}52%{opacity:.7}57%{opacity:.95}61%{opacity:.6}70%{opacity:1}}
+.soul{position:absolute;right:26px;top:4px;width:12px;height:12px;border-radius:50%;background:conic-gradient(#ff9ecb,#ffd479,#9be8a9,#8fd8ff,#d3b1ff,#ff9ecb);box-shadow:0 0 16px 5px #ffffffb0;animation:soul 2.4s ease-in-out infinite}
+@keyframes soul{50%{opacity:.25}}
+/* 天空 */
+[data-p=sky]{--bb:#111417;--bi:#fff;background:linear-gradient(#7c828a,#a3a8ad)}
+[data-p=sky] .sheet{margin-bottom:0}
+/* 超市：灰藍、不暗不亮的日光燈 */
+[data-p=shop]{--ink:#142430;--ac:#2f6d96;--bb:#f4f8fa;--bi:#142430;background:linear-gradient(#b4c3ce,#8fa4b3 42%,#6f8798)}
+[data-p=shop] .sheet{background:#eff4f7;padding:26px 24px 48px;box-shadow:0 14px 30px #22384855;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),97.5% 100%,95% calc(100% - 9px),92.5% 100%,90% calc(100% - 9px),87.5% 100%,85% calc(100% - 9px),82.5% 100%,80% calc(100% - 9px),77.5% 100%,75% calc(100% - 9px),72.5% 100%,70% calc(100% - 9px),67.5% 100%,65% calc(100% - 9px),62.5% 100%,60% calc(100% - 9px),57.5% 100%,55% calc(100% - 9px),52.5% 100%,50% calc(100% - 9px),47.5% 100%,45% calc(100% - 9px),42.5% 100%,40% calc(100% - 9px),37.5% 100%,35% calc(100% - 9px),32.5% 100%,30% calc(100% - 9px),27.5% 100%,25% calc(100% - 9px),22.5% 100%,20% calc(100% - 9px),17.5% 100%,15% calc(100% - 9px),12.5% 100%,10% calc(100% - 9px),7.5% 100%,5% calc(100% - 9px),2.5% 100%,0 calc(100% - 9px))}
+[data-p=shop] .sheet::after{content:"";position:absolute;left:24px;bottom:18px;width:120px;height:20px;background:repeating-linear-gradient(90deg,#142430 0 2px,#0000 2px 5px,#142430 5px 6px,#0000 6px 9px,#142430 9px 12px,#0000 12px 14px)}
+[data-p=shop] .sheet>*+*{border-top:1px dashed #8ea3b1;padding-top:12px}
+[data-p=shop] .sheet>.soul+*{border-top:0;padding-top:0}
+[data-p=shop] #acts button{border-radius:5px;padding-inline-start:42px;box-shadow:0 3px 0 #48616f;background:radial-gradient(circle at 21px 50%,#6f8798 6px,#0000 7px),var(--bb)}
+[data-p=shop] #acts button.hold{padding-inline-start:18px;background:var(--bb)}
+#acts button.gd{padding:20px 22px;font:700 23px/1.3 var(--serif);border-radius:10px;box-shadow:0 5px 14px #2238}
+/* 還不夠：酒紅絨面沙發、燙金 */
+[data-p=bar]{--ink:#f8dfd2;--ac:#f0c86c;--bb:#3a0710;--bi:#f7dc9a;background:#5a0d1b}
+[data-p=bar] .sheet{background:linear-gradient(160deg,#4d0b18,#2f050d);padding:34px 30px;border:1.5px solid #d9ab52;outline:1px solid #d9ab52;outline-offset:-9px;box-shadow:0 20px 46px #1a0206;text-align:center}
+[data-p=bar] .q,[data-p=bar] .foil{-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(100deg,#cf9f4b 0,#e2b965 calc(var(--mx)*1% - 20%),#fffbe6 calc(var(--mx)*1%),#e2b965 calc(var(--mx)*1% + 18%),#cf9f4b 100%);font-weight:700;color:#e2b965}
+[data-p=bar] #acts button{border:1.5px solid #d9ab52;border-radius:4px;text-align:center;font-family:var(--serif);font-weight:700;background:linear-gradient(#55101d,#33060e)}
+[data-p=bar] .chip{border:1.5px solid #d9ab52}
+/* 夜路、鐵門 */
+[data-p=night]{--ink:#f3efe6;--ac:#ffcf87;--bb:#f3efe6;--bi:#1b1b20;background:linear-gradient(#17181f,#2c2b33 60%,#3e3936)}
+/* 雨夜的街 */
+[data-p=street]{--ink:#eef5f8;--ac:#9fd4ea;--bb:#dcebf2;--bi:#12232e;background:linear-gradient(#1f303d,#3b5466 58%,#1b2a35)}
+.rain{inset:-240px 0 0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='240'%3E%3Cg stroke='%23cfe8f4' stroke-width='1.4' opacity='.5'%3E%3Cpath d='M20 10l-5 34M72 60l-5 30M128 24l-6 40M46 130l-5 34M104 150l-5 30M146 190l-5 34M14 200l-4 26'/%3E%3C/g%3E%3C/svg%3E");animation:rain .75s linear infinite}
+@keyframes rain{to{transform:translateY(240px)}}
+[data-p=street] .sheet{background:#13212bd9;border-radius:18px;padding:26px 24px}
+/* 港口 */
+[data-p=port]{--ink:#eef3fb;--ac:#ffab3d;--bb:#ffb454;--bi:#241303;background:linear-gradient(#050b1c 0,#0a1c40 38%,#123062 55.8%,#0c2a5a 56%,#071a3c 74%,#030a1a)}
+[data-p=port] .q{text-shadow:0 1px 14px #030a1a}[data-p=port] .sheet{margin-top:clamp(12px,12vh - 40px,90px);gap:10px}[data-p=port] #box{padding-bottom:14px;gap:12px}[data-p=port].lit .sheet{margin-top:auto}
+/* 公園的傍晚、刺眼的太陽、醫院 */
+[data-p=park]{--ink:#fff3e4;--ac:#ffc46b;--bb:#fff0db;--bi:#3a1840;background:linear-gradient(#24153a,#4f2557 40%,#8b3a63 68%,#c25f55 86%,#e08a4e)}
+[data-p=sun]{--ink:#402303;--ac:#d2571c;--bb:#402303;--bi:#ffeeb0;background:radial-gradient(circle at 82% 4%,#fff 0 11%,#fffbe0 20%,#ffe27a 46%,#fbc23a)}
+[data-p=sun] .sheet{background:radial-gradient(circle at 0 50%,#0000 13px,#fffdf3 14px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 13px,#fffdf3 14px) 100% 0/51% 100% no-repeat;padding:28px 34px}
+[data-p=ward]{--ink:#20363c;--ac:#3f8a99;--bb:#20363c;--bi:#fff;background:repeating-linear-gradient(90deg,#fff 0 20px,#e2edef 34px,#f8fbfb 52px)}
+[data-p=ward] .sheet{background:#fff;padding:28px 24px;border-top:5px solid #20363c;box-shadow:0 10px 30px #20363c1c}
+/* 那一夜：門縫的光 */
+[data-p=door]{--ink:#2b1607;--ac:#a8480f;--bb:#ffdf9f;--bi:#2b1607;background:linear-gradient(90deg,#130c1e,#2a1c3b 50%,#130c1e)}
+[data-p=door] .sheet{width:calc(62% + 38%*var(--open));min-width:236px;margin-inline:auto;background:linear-gradient(#ffe6b4,#f6bd6c);padding:34px 22px;min-height:46%;justify-content:center;box-shadow:0 0 90px 10px #f3b66166,0 60px 90px #f3b66133;transition:width .5s}
+[data-p=door] header,[data-p=door] #acts .cap,[data-p=door] .how,[data-p=door] .play,[data-p=door] .s.out,[data-p=door] #acts button.lite{color:#fbeeda}
+.g-shut[data-p=door]{--ink:#fbeeda;--ac:#ffc873}.g-shut .sheet{background:linear-gradient(90deg,#3f2a22,#553a2e 48%,#3a261f)!important;box-shadow:7px 0 0 #ffd48a,34px 0 60px #f3b66199!important}
+/* 半簷：斜斜的屋簷、直排 */
+[data-p=lobby]{--ink:#23201b;--ac:#7d7466;--bb:#4a463e;--bi:#f4f1ea;background:linear-gradient(#cfcabf,#b3ada0)}
+[data-p=lobby] header{color:#f4f1ea}
+[data-p=lobby] .sheet{writing-mode:vertical-rl;height:min(390px,47vh);min-height:270px;margin-top:auto;align-self:center;gap:20px;padding-top:26px}
+[data-p=lobby] .q{line-height:1.75}
+/* 空城：無邊的灰 */
+[data-p=empty]{--ink:#17191b;--ac:#fff;--bb:#2c2f32;--bi:#f0f1f2;background:#b7b9bb}
+[data-p=empty] .sheet{text-align:center;max-width:460px;margin-inline:auto;padding:22px;background:#b7b9bbe6}[data-p=empty] .q{font-family:var(--kai)}
+[data-p=old] .big{font-size:29px!important;letter-spacing:3px!important}
+/* 頂樓、白光、全黑、還沒寫、地圖 */
+[data-p=roof]{--ink:#40290a;--ac:#b67b00;--bb:#40290a;--bi:#fff6d8;background:linear-gradient(#fffef6,#ffedb4)}
+[data-p=white]{--ink:#1c1c1c;--ac:#b9b9b2;--bb:#1c1c1c;--bi:#fff;background:#fff}[data-p=white] .sheet{text-align:center}
+.flash{background:radial-gradient(circle,#fff 30%,#ececE4);animation:in 1s}
+[data-p=black]{--ink:#efeeea;--ac:#c9c6bd;--bb:#efeeea;--bi:#0b0b0c;background:#0b0b0c}
+[data-p=old]{--ink:#17332f;--ac:#f5c04a;--bb:#f5c04a;--bi:#17332f;background:linear-gradient(#2b817a,#1b5b56)}
+[data-p=old] .sheet{width:min(100%,round(down,100%,32px));margin-inline:auto;background:linear-gradient(#5fae9b80 1px,#0000 1px) 0 0/32px 32px,linear-gradient(90deg,#5fae9b80 1px,#0000 1px) 0 0/32px 32px,#f8fcf9;gap:0;box-shadow:0 12px 30px #0a2f2c80}
+[data-p=old] .sheet>p{font:500 22px/32px var(--kai);letter-spacing:10px;padding:0 0 32px 5px;text-shadow:none}
+[data-p=old] header,[data-p=old] #acts .cap,[data-p=old] .how,[data-p=old] .s.out,[data-p=old] #acts button.lite{color:#fff}
+[data-p=map] .xl{margin-inline:auto}.rev .sheet{text-align:center}.rev .c,[data-p=bar] .q,[data-p=white] .q{text-wrap:balance}
+[data-p=map]{--ink:#f2f4f5;--ac:#fff;--bb:#f2f4f5;--bi:#22272c;background:radial-gradient(circle at 50% 42%,#4a535b,#22272c 72%)}
+#mirror{width:min(440px,100%,52vh);margin:0 auto;display:block}#mirror text{font:700 15px var(--serif);text-anchor:middle;pointer-events:none}#mirror g{cursor:pointer}#mirror g.no{animation:no .35s}
+#mirror .nx{animation:soul 2.4s ease-in-out infinite}
+/* 一路上的選擇 */
+.pk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pk li{padding:10px 16px;border-radius:12px;background:#ffffff17;font:500 19px/1.5 var(--serif)}.pk small{display:block;font:500 14px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif;opacity:.85}
+.taste{text-align:center}.taste::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:9px;background:var(--e)}
+[data-e=a]{--e:#e2526b}[data-e=b]{--e:#d08a3c}[data-e=c]{--e:#8d5a3b}[data-e=d]{--e:conic-gradient(#ff9ecb,#ffd479,#9be8a9,#8fd8ff,#d3b1ff,#ff9ecb)}
+.got{display:flex;flex-wrap:wrap;gap:8px}.got span{padding:8px 14px;border-radius:10px;border:1.5px dashed #aab4bb;font-size:16px;display:flex;align-items:center}.got [data-e]{border-style:solid;font-weight:700}.got [data-e]::before{content:"";width:12px;height:12px;border-radius:50%;margin-inline-end:8px;background:var(--e)}
+/* 糖紙 */
+.paper{position:relative;margin:0 34px;padding:34px 20px;text-align:center;color:#2a1015;background:linear-gradient(105deg,#e6e9ec,#fff 18%,#c9d0d6 33%,#f8fafb 47%,#d3d9de 63%,#fff 78%,#dfe4e8);animation:open .45s}
+.paper .q,[data-p=bar] .paper .q{color:#2a1015;-webkit-text-fill-color:#2a1015;background:none;text-shadow:none;font-weight:500}.paper .s{margin-top:12px}
+.bare .sheet{all:unset;display:flex;flex-direction:column;gap:16px;margin-block:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.two .paper{margin:0;padding:20px 8px;font:700 22px/1.4 var(--serif)}
+.bare .sheet::after{display:none!important}.bare[data-p=door]{--ink:#fbeeda}.bare .sheet>*{border:0!important}
+.bare[data-p=lobby] .sheet{align-self:stretch}
+.big{font-size:clamp(32px,7vw,46px)!important;font-weight:700!important}
+[data-p=black] .sheet{text-align:center}
+/* 按住時整個畫面跟著變 */
+#veil{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0}
+[data-h=eyes] #veil{background:#000;opacity:calc(var(--h)*.94)}[data-h=wake] #veil{background:#000;opacity:calc(.9 - var(--h)*.9)}[data-h=wake] #app{z-index:3}
+[data-h=fire] #veil{background:radial-gradient(circle at 50% 40%,#ffb45a,#e8560f66 40%,#0000 70%);opacity:calc(var(--h)*.6)}
+[data-h=iris] #veil{background:conic-gradient(from calc(var(--h)*180deg),#ff9ecb,#ffd479,#9be8a9,#8fd8ff,#d3b1ff,#ff9ecb);opacity:calc(var(--h)*.5)}
+[data-h=gaze] #veil{background:radial-gradient(circle at 50% 42%,#0000 22%,#1a0b26 78%);opacity:var(--h)}
+[data-h=breath].down #stage *{animation-play-state:paused}[data-h=breath].down .sheet{transform:scale(1.03)}
+/* 小視窗 */
+dialog{border:0;border-radius:16px;padding:20px;width:min(560px,calc(100% - 32px));max-height:86%;color:#1c1f22;background:#fff;--ac:#2f6d96}
+dialog::backdrop{background:#0009}dialog h2{margin-bottom:10px}
+dialog button{background:#e9edf0;border-radius:10px;padding:8px 14px;font-size:16px}dialog button.go,dialog button[aria-pressed=true]{background:#1c1f22;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px 14px}
+textarea{width:100%;font:16px/1.6 inherit;font-family:inherit;padding:10px;border:1px solid #888;border-radius:10px;min-height:84px;background:#fff;color:#1c1f22}
+#list{margin:0;padding:0;list-style:none}#list li{display:flex;gap:10px;align-items:start;padding:8px 0;border-top:1px solid #ddd;font-size:15px}#list span{flex:1;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ───── 圖：手機鋪在上面、字在下面；寬螢幕左邊是圖、右邊是字 ───── */
+#stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.pv{position:absolute;inset:0;animation:pin .9s both}.pv.bye{animation:pout .9s both}@keyframes pin{from{opacity:0}}@keyframes pout{to{opacity:0}}
+.soft{position:absolute;inset:-60px;background-size:cover;background-position:50% 60%;filter:blur(28px) brightness(.6)}
+.frame{position:absolute;left:0;top:0;width:100%;aspect-ratio:2/3;overflow:hidden;transition:top .6s cubic-bezier(.22,.7,.2,1);-webkit-mask:linear-gradient(#000 76%,#0000 99%);mask:linear-gradient(#000 76%,#0000 99%)}
+.sqr .frame{aspect-ratio:1;top:36px;-webkit-mask:linear-gradient(#0000,#000 14% 78%,#0000);mask:linear-gradient(#0000,#000 14% 78%,#0000)}
+.drift{position:absolute;inset:-12px;transform:translate3d(calc(var(--px,0)*-9px),calc(var(--py,0)*-7px),0);transition:transform .6s ease-out}
+.cam{position:absolute;inset:0;transform-origin:0 0;transition:transform 1.9s cubic-bezier(.22,.7,.2,1),filter 1.2s}
+.cam img,.low{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
+.low{filter:blur(9px)}.cam img{opacity:0;transition:opacity .7s}.cam img.ok{opacity:1}
+/* 圖裡的燈會一閃一爍 */
+.lamp{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--c),#0000 66%);mix-blend-mode:screen;opacity:.5;animation:flick 4.6s infinite}
+.lamp:nth-of-type(2n){animation-duration:6.2s}.lamp:nth-of-type(3n){animation-duration:7.7s;animation-delay:-2s}
+.mote{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--c);filter:blur(3px);opacity:.55;transform:translate3d(calc(var(--px,0)*-26px),calc(var(--py,0)*-20px),0);transition:transform .9s ease-out;animation:mote 9s ease-in-out infinite alternate}
+@keyframes mote{to{translate:14px -34px;opacity:.15}}
+.shade{position:absolute;inset:0;transition:opacity .5s;background:linear-gradient(#000a,#0000 130px),linear-gradient(#0000 32%,color-mix(in srgb,var(--deep) 84%,#0000) 64%,var(--deep))}
+#torch{position:absolute;width:300px;height:300px;margin:-150px;left:0;top:0;border-radius:50%;background:radial-gradient(circle,#fff6,#0000 66%);mix-blend-mode:soft-light;transform:translate3d(var(--tx,-400px),var(--ty,-400px),0);opacity:0;transition:opacity .4s}
+.lightup #torch{opacity:1}
+#stage .rain{opacity:.42}
+/* 旗子：暗的港口、夢裡、走著走著才亮、還沒點著、變回彩色 */
+.dimmer{position:absolute;inset:0;background:radial-gradient(ellipse 62% 24% at 44% 20%,#0000 42%,#0a1124e6),linear-gradient(#0000 30%,#0a1124 46%);transition:opacity 2.4s;opacity:0}.f-dim .dimmer{opacity:.96}
+.f-dream .cam{filter:brightness(.5) saturate(.45) blur(1px)}
+.f-steps .cam{filter:brightness(calc(.14 + var(--lit,0)*.86))}
+.f-gray .cam{filter:saturate(.15)}.f-color .cam{animation:color 4s 1s both}@keyframes color{from{filter:saturate(.1)}to{filter:saturate(1.7) brightness(1.12)}}
+.cam img.unlit{opacity:calc(1 - var(--h))}
+.f-slit .cam{filter:brightness(calc(.62 + var(--s,0)*.55))}
+.thud .frame{animation:no .25s}.shook .frame{animation:no .35s 2}
+.mist{position:absolute;inset:0;width:100%;height:100%;transition:opacity .8s}
+.inmir{position:absolute;left:37.4%;top:29.8%;transform:translate(-50%,-50%);width:21%;height:auto;aspect-ratio:1;border-radius:18%;font-size:min(13vw,8vh);animation:clear 2.2s .5s both}@keyframes clear{from{opacity:0;filter:blur(22px)}}
+/* 有圖的時候，字和按鈕怎麼放 */
+body.pic{--ink:#f6f2ea;}
+.pic[data-p=sky]{--bb:#f2f4f5;--bi:#111417}.pic[data-p=shop]{--ac:#bfe0f3}.pic[data-p=park]{}.pic[data-p=door]{}.pic[data-p=lobby]{--bb:#ece7db;--bi:#23201b;--ac:#e6dcc6}.pic[data-p=bar]{}.pic[data-p=night]{}.pic[data-p=street]{}.pic[data-p=port]{}.pic[data-p=empty]{--bb:#eef1f0;--bi:#17191b}.pic[data-p=old]{}.pic[data-p=ward]{--bb:#f3fbfc;--bi:#20363c;--ac:#bfe8ee}.pic[data-p=black]{}.pic[data-p=sun]{--bb:#fff0c4;--bi:#402303}.pic[data-p=map]{}
+body.pic[data-v=ride]{--ink:#402303;--bb:#402303;--bi:#ffeeb0}.pic[data-v=ride] .soft{filter:blur(28px)}.pic[data-v=ride] .shade{background:linear-gradient(#fff6e6cc,#0000 130px),linear-gradient(#0000 40%,#f1dcc4d0 70%,#f1dcc4)}
+.pic #bg{visibility:hidden}
+.pic #app{text-shadow:none}.pic header{text-shadow:0 1px 8px #0008}.pic[data-v=ride] header{text-shadow:none}
+.pic header button{background:#0003;border-color:#ffffff70}.pic[data-v=ride] header button{background:#fff8;border-color:#40230370}
+.pic[data-p] #box{padding:10px 16px 18px;gap:11px;position:relative}
+.pic[data-p] .sheet{margin:auto 0 0;gap:10px;min-height:0;width:100%}
+.pic .q{font-size:clamp(20px,5.2vw,25px);line-height:1.55}.pic .c{line-height:1.55}
+.pic[data-p=shop] .sheet{--ink:#142430;color:var(--ink);background:#eff4f7f2;padding:18px 20px 40px}.pic[data-p=shop] .sheet::after{height:15px;bottom:16px}
+.pic[data-p=bar] .sheet{background:linear-gradient(160deg,#4d0b18ee,#2b040bf5);padding:22px 20px;box-shadow:0 14px 40px #1a020699}
+.pic[data-p=ward] .sheet,.pic[data-p=sun] .sheet{--ink:#20363c;color:var(--ink);padding:18px 20px}.pic[data-p=sun] .sheet{--ink:#402303;padding:18px 28px}
+.pic[data-p=door] .sheet{--ink:#2b1607;color:var(--ink);background:linear-gradient(#ffe6b4f5,#f6bd6cf0);padding:20px;box-shadow:0 0 60px 4px #f3b66155;border-radius:3px}
+.g-shut.pic[data-p=door] .sheet{--ink:#fbeeda}
+.pic[data-p=street] .sheet{background:#0d1f2dc4;padding:18px 20px}.pic[data-p=empty] .sheet{--ink:#17191b;color:var(--ink);background:#c3c7c8e8;padding:16px 20px;max-width:none}
+.pic[data-p=old] .sheet{--ink:#17332f;color:var(--ink);background-color:#f8fcf9ee;width:min(100%,round(down,100%,32px));margin-inline:auto}.pic[data-p=old] .sheet>p{padding-bottom:0;letter-spacing:6px;font-size:21px}.pic[data-p=old] .sheet>.by{padding:0}
+.pic[data-p=lobby] .sheet{height:min(340px,42vh);min-height:230px;align-self:center;width:auto;padding-top:14px;text-shadow:0 1px 10px #000a}.pic[data-p=lobby] header{color:var(--ink)}
+.pic:is([data-p=park],[data-p=night],[data-p=port],[data-p=black],[data-p=sky]) .sheet{text-shadow:0 1px 14px #000c}
+.pic #acts{gap:9px}.pic #acts .cap{font-size:18px;line-height:1.35}.pic .how{margin-top:-6px;opacity:.9}.pic .play{height:clamp(120px,17vh,160px)}
+.pic .s.out{opacity:.85;margin-top:-4px}
+.pic[data-p=door] header,.pic[data-p=door] #acts .cap,.pic[data-p=door] .how,.pic[data-p=door] .play,.pic[data-p=door] .s.out{color:var(--ink)}
+/* 只看圖 */
+#look{position:absolute;right:16px;top:0;z-index:3;min-height:44px;padding:4px 16px;border-radius:22px;border:1px solid #ffffff70;background:#0005;color:#fff;font-size:15px;display:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.pic #look{display:block}
+#box{transition:opacity .4s,transform .4s}.look #box{opacity:0;transform:translateY(26px);pointer-events:none}.look .shade{opacity:0}.look header{opacity:.0;pointer-events:none}.look .frame{top:max(0px,calc((100% - 150vw)/2))}.look .sqr .frame{top:calc((100% - 100vw)/2)}
+/* 字一句一句出來、按鈕會浮起來和按下去 */
+.sheet>*,#acts>*{animation:rise .55s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--n,0)*110ms)}@keyframes rise{from{opacity:0;translate:0 12px}}
+#acts button{transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s,filter .3s}
+@media(hover:hover){#acts button:not(.hold):hover{transform:translateY(-5px);box-shadow:0 12px 26px #0006;filter:brightness(1.06)}header button:not(:disabled):hover,#look:hover{background:#ffffff38}.chip.im:hover .face{scale:1.07}#mirror g[data-go]:hover .lit{opacity:.34}}
+#acts button:active,.tapn:active,header button:active,#look:active{transform:scale(.97);transition-duration:.08s}
+#tap::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--ac);opacity:0}#tap.go::after{animation:tap .7s .12s}
+/* 拿得起來的東西 */
+.face{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block;filter:drop-shadow(0 8px 12px #0009);transition:scale .3s,rotate .3s,opacity .5s}
+.chip.im{background:none!important;border:0!important;box-shadow:none;padding:0;width:118px;height:118px;border-radius:50%;cursor:grab}.chip.im:active{cursor:grabbing}.chip.im .face{animation:float 3.4s ease-in-out infinite}@keyframes float{50%{translate:0 -7px}}
+.chip.im.held .face{animation:none;scale:1.12}
+.slot{background:#0003;transition:transform .25s,background .25s,box-shadow .25s}.slot.near{transform:scale(1.07);background:color-mix(in srgb,var(--ac) 30%,#0000);box-shadow:0 0 30px 4px color-mix(in srgb,var(--ac) 60%,#0000)}.slot.ok{animation:okk .6s}@keyframes okk{40%{box-shadow:0 0 0 22px #fff0,0 0 40px 10px var(--ac)}}
+.slide .chip.im{height:104px;min-width:0;width:104px;margin-top:-52px}.slide .rail{background:#0003}.slide .chip.im.tall{width:56px;height:132px;margin-top:-66px}
+.slide .knob .face{animation:none;rotate:calc(var(--s,0)*110deg)}.slide .stick .face{animation:none}.slide .rail.strike{background:repeating-linear-gradient(100deg,#6b3a22 0 3px,#4a2616 3px 7px)}
+.spark{position:absolute;right:6px;top:50%;width:90px;height:90px;margin:-45px 0;border-radius:50%;background:radial-gradient(circle,#fff6d8,#ffb04a 26%,#ff7a1a66 46%,#0000 68%);animation:spark .42s both;pointer-events:none}@keyframes spark{0%{transform:scale(.1)}35%{transform:scale(1.15);opacity:1}100%{transform:scale(.7);opacity:0}}
+.shard button.im{clip-path:none;background:none;padding:0;width:min(84px,19vw);height:min(84px,19vw)}.drop button{color:#0000;width:44px;height:56px;padding:0;background:radial-gradient(circle at 34% 58%,#fff 0 9%,#0000 12%),radial-gradient(ellipse at 50% 62%,#d9f1fb99,#7dbad9cc 70%,#e9f8ff);border-radius:50% 50% 50% 50%/68% 68% 34% 34%;box-shadow:0 4px 14px #0006}
+.candy button{border-radius:3px;background:linear-gradient(#ffffff4d,#ffffff4d),url(img/paper.webp) center/100% 100%;color:#7d1328;box-shadow:0 5px 14px #0007}
+.wipe.haspic{background:url(img/mirror.webp) 27% 12%/290% auto}.wipe.haspic b{text-shadow:0 2px 16px #000}.draw.haspic{background:url(img/fog.webp) 60% 40%/cover}
+.pour{position:relative;align-self:center;height:min(150px,20vh);aspect-ratio:1;order:0}.pour img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.pour img:first-child{filter:brightness(.35) saturate(.2);opacity:.75}.pour img:last-child{clip-path:inset(calc((1 - var(--h))*100%) 0 0 0);filter:drop-shadow(0 6px 14px #0008)}
+.pour.sip img:last-child{clip-path:inset(calc(var(--h)*var(--full,74%)) 0 0 0)}
+/* 用圖當按鈕 */
+#acts.trio{grid-template-columns:repeat(3,minmax(0,1fr))}#acts button.gd.face1{background:linear-gradient(#ffffff1f,#0000003d);border:1px solid #ffffff66;color:#fff;padding:12px 8px 14px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:clamp(16px,4.3vw,20px);text-shadow:0 1px 8px #000c;text-wrap:balance}
+#acts button.gd.face1 .face{height:clamp(84px,14vh,130px);animation:float 3.8s ease-in-out infinite;animation-delay:calc(var(--n,0)*-900ms)}
+#acts button.th{display:flex;align-items:center;gap:14px;padding-block:7px}#acts button.th .face{width:46px;height:46px;flex:none}
+/* 碎鏡子 */
+#mirror{width:min(440px,100%,54vh)}#mirror text{font-size:37px;paint-order:stroke;stroke:#0b0f13d9;stroke-width:9px;stroke-linejoin:round;fill:#fff}#mirror .lit{fill:#fff;opacity:0;transition:opacity .3s}#mirror .nx{animation:soul 2.4s ease-in-out infinite}#mirror g:not([data-go]){cursor:default}
+/* 攤平的糖紙 */
+.paper{margin:0;padding:52px 24px 40px;background:linear-gradient(#ffffff80,#ffffff80),url(img/paper.webp) center/100% 100%;filter:drop-shadow(0 14px 24px #0008);clip-path:polygon(0 2%,22% 0,48% 1.4%,74% 0,100% 1.6%,99% 34%,100% 66%,98.6% 100%,70% 98.6%,42% 100%,16% 98.4%,1.2% 99.4%,0 62%,1% 30%);animation:unfold .8s cubic-bezier(.2,.8,.3,1)!important}@keyframes unfold{0%{transform:scale(.16) rotate(-38deg)}60%{transform:scale(1.03) rotate(2deg)}}
+.two .paper{padding:34px 8px 24px}
+.pic.bare .sheet{margin:auto 0 0}
+/* 寬螢幕：左圖右字 */
+@media(min-aspect-ratio:1/1) and (min-width:600px){
+ .pic{--pw:min(66.67vh,46vw)}.pic.sq{--pw:min(100vh,50vw)}
+ .pic #app{margin-inline-start:var(--pw)}
+ .frame{width:min(66.67vh,46vw);height:100%;aspect-ratio:auto;-webkit-mask:linear-gradient(90deg,#000 80%,#0000);mask:linear-gradient(90deg,#000 80%,#0000)}
+ .sqr .frame,.look .sqr .frame{width:min(100vh,50vw);height:auto;aspect-ratio:1;top:calc((100% - min(100vh,50vw))/2);-webkit-mask:linear-gradient(90deg,#000 80%,#0000),linear-gradient(#0000,#000 12% 88%,#0000);mask:linear-gradient(90deg,#000 80%,#0000),linear-gradient(#0000,#000 12% 88%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+ .shade{background:linear-gradient(90deg,#0000 calc(var(--pw)*.72),color-mix(in srgb,var(--deep) 72%,#0000) var(--pw))}.pic[data-v=ride] .shade{background:linear-gradient(90deg,#0000 calc(var(--pw)*.72),#f1dcc4c8 var(--pw))}
+ .look .frame{top:0}.pic[data-p] .sheet{margin-top:auto;margin-bottom:0}.pic[data-p] #acts{margin-bottom:auto}.pic[data-p] #box{padding:14px 28px 28px;gap:16px}
+ .pic .q{font-size:clamp(20px,2.1vw,27px);line-height:1.65}#look{position:fixed;right:auto;left:18px;bottom:18px;top:auto}.inmir{font-size:min(9vw,13vh)}
+}
+@media(min-aspect-ratio:1/1) and (min-width:600px) and (max-height:520px){.pic[data-p] #box{padding:4px 18px 14px;gap:9px}header{padding-block:4px}.pic .play{height:118px}.pic[data-p=lobby] .sheet{height:200px;min-height:0}#mirror{width:min(300px,78vh)}}
+@media(prefers-reduced-motion:reduce){.drift,.mote{transform:none}#stage .rain{opacity:.25}}
+.out #stage::after{content:"";position:absolute;inset:0;background:#fff;animation:pin .6s both}
+#acts>.hold.hint{animation:ring 1.5s infinite}#acts.nudge>*{animation:no .35s}.sheet>.soul{animation:soul 2.4s ease-in-out infinite}
+.pic #box{padding-top:54px!important}@media(min-aspect-ratio:1/1) and (min-width:600px){.pic #box{padding-top:14px!important}}
+.pic .q,.pic .c{text-wrap:pretty}.pic[data-p=bar] .q,.paper .q{text-wrap:balance}
+.pic[data-p=shop] #acts button.th{background:var(--bb);padding-inline-start:14px}
+[data-p=map] .sheet:has(#mirror){text-align:center}
+/* 太寬就不要再拉長；碎鏡子在寬螢幕放左邊 */
+#box{max-width:700px}
+.pic.bare[data-p] .sheet{box-sizing:border-box;background:none;padding:0;border:0;outline:0;box-shadow:none;border-radius:0}.pic.bare .sheet>.c{text-shadow:0 1px 10px #000c}
+.pic[data-p=lobby] .sheet{width:max-content;margin-inline:auto}
+@media(min-aspect-ratio:1/1) and (min-width:600px){
+ #box:has(#mirror){display:grid;max-width:1080px;grid-template-columns:min(74vh,54%) minmax(0,1fr);column-gap:40px;row-gap:14px;align-content:center}
+ #box:has(#mirror) .sheet{display:contents}#box:has(#mirror) #mirror{grid-column:1;grid-row:1/span 7;width:100%;align-self:center}#box:has(#mirror) :is(h2,p,#acts){grid-column:2;text-align:start}
+}
+@media(min-aspect-ratio:1/1) and (min-width:600px) and (max-height:520px){#who{flex-basis:auto;order:1}#jump{order:2}#note{order:3}#no{margin-inline:0 auto}#box:has(#mirror){padding-block:2px 6px}}
+@media(min-aspect-ratio:1/1) and (min-width:600px){#box:has(#mirror){grid-template-rows:1fr auto auto auto 1fr}#box:has(#mirror) #mirror{grid-row:1/span 5}#box:has(#mirror) h2{align-self:end}#box:has(#mirror) #acts{grid-row:5;align-self:start;margin:4px 0 0}}
+@media(max-aspect-ratio:1/1),(max-width:599px){.low1 .frame{top:58px;-webkit-mask:linear-gradient(#0000,#000 9% 76%,#0000 99%);mask:linear-gradient(#0000,#000 9% 76%,#0000 99%)}.pic[data-p=lobby] .shade{background:linear-gradient(#000a,#0000 130px),linear-gradient(#0000 20%,color-mix(in srgb,var(--deep) 80%,#0000) 48%,var(--deep) 90%)}}
+html{overflow-x:clip}
+/* 看圖：手機上下淡掉、電腦走到正中間 */
+.frame{transition:top .6s cubic-bezier(.22,.7,.2,1),left .6s cubic-bezier(.22,.7,.2,1)}
+@media(max-aspect-ratio:1/1),(max-width:599px){.look .pv:not(.sqr) .frame{-webkit-mask:linear-gradient(#0000,#000 12% 84%,#0000 99%);mask:linear-gradient(#0000,#000 12% 84%,#0000 99%)}}
+@media(min-aspect-ratio:1/1) and (min-width:600px){.look .pv:not(.sqr) .frame{width:66.67vh;left:calc(50% - 33.33vh);-webkit-mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000)}.look .sqr .frame{left:calc(50% - min(50vh,25vw))}}
+@media(min-aspect-ratio:1/1) and (min-width:600px){.look .sqr .frame{-webkit-mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000),linear-gradient(#0000,#000 12% 88%,#0000);mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000),linear-gradient(#0000,#000 12% 88%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}}
+/* 橫拿手機：左邊字、右邊動手 */
+@media(min-aspect-ratio:1/1) and (min-width:600px) and (max-height:520px){
+ #box:has(>.play),#box:has(>.pour){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:18px;row-gap:8px;align-items:center}
+ #box:has(>.play)>.sheet,#box:has(>.pour)>.sheet{grid-column:1;grid-row:1/span 4;align-self:center;margin:0!important;width:auto}
+ #box>.out{grid-column:1}#box:has(>.play)>.out,#box:has(>.pour)>.out{grid-row:5;align-self:start}
+ #box:has(>.play)>:is(.play),#box:has(>.pour)>.pour{grid-column:2;grid-row:2;margin:0;width:100%}
+ #box:has(>.play)>#acts,#box:has(>.pour)>#acts{grid-column:2;grid-row:3;margin:0!important}
+ .pic[data-p=lobby] #box:has(>.play)>.sheet{width:max-content;margin-inline:auto!important}
+ .sheet{gap:8px;padding-block:12px}.sheet .q{line-height:1.5}
+ #acts:has(>button:nth-of-type(4)){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+}
+@media(min-aspect-ratio:1/1) and (min-width:600px) and (max-height:520px){
+ .pic.sq{--pw:min(72vh,35vw)}.sqr .frame{width:min(76vh,37vw);top:calc((100% - min(76vh,37vw))/2)}.look .sqr .frame{width:100vh;top:0}.look .sqr .frame{left:calc(50% - 50vh)}
+ .inmir{font-size:9.5vh}
+ #acts:not(.trio):has(>button:nth-of-type(3)){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #who{font-size:13px;gap:5px}.sheet p{margin-block:0}.pic .q{font-size:19px;line-height:1.5}.pic .c{font-size:16px;line-height:1.5}
+ .pic[data-p=lobby] .sheet{height:188px}
+}
+@media(min-aspect-ratio:1/1) and (min-width:600px) and (max-height:520px){.pick.shard button.im{width:58px;height:58px;padding:2px}.pick.candy button{padding:8px 9px}.pic .play.pick{height:128px}}
+@media(min-width:700px) and (min-height:521px){.pic .play.pick.shard{height:158px}}
+
+/* 橫拿又很矮（網址列、白條都在的時候）：每一張都左字右按鈕，按鈕黏在畫面裡 */
+@media(min-aspect-ratio:1/1) and (min-width:600px) and (max-height:340px){
+ .pic #box:has(>.sheet){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;column-gap:16px;row-gap:5px;max-width:none}
+ .pic #box:has(>.sheet)>.sheet{grid-column:1;grid-row:1/span 2;align-self:center;margin:0}
+ .pic #box:has(>.sheet)>.out{grid-column:1;grid-row:3;align-self:start}
+ .pic #box:has(>.sheet)>#acts{grid-column:2;grid-row:1/span 2;margin:0;gap:7px;position:sticky;top:56px;bottom:10px}
+ .pic #box:has(>.play)>.play,.pic #box:has(>.pour)>.pour{grid-row:1;align-self:end}
+ .pic #box:has(>.play)>#acts,.pic #box:has(>.pour)>#acts{grid-row:2;align-self:start;position:static}
+ .pic .sheet{gap:5px;padding-block:9px}.pic .q{font-size:17px;line-height:1.42}.pic .c{font-size:15px;line-height:1.42}.pic .q.big,.pic h1{font-size:23px}.pic .play{height:96px}.pic .play.pick{height:124px}
+ #acts:not(.trio):has(>button:nth-of-type(3)){grid-template-columns:1fr}#acts:not(.trio):has(>button:nth-of-type(4)) button{min-height:44px;padding-block:3px;font-size:15px;line-height:1.25}
+ #acts:not(.trio):has(>button:nth-of-type(4)){gap:4px}
+ #acts.trio button{padding:6px 4px!important;font-size:14px}.pic[data-p=lobby] #box .sheet{height:172px;margin-inline:auto;width:max-content}
+}
+</style></head><body data-p="sky">
+<div id="bg"></div>
+<div id="stage"></div>
+<div id="app"><header><button id="back">上一張</button><div id="no"></div><button id="jump">跳到</button><button id="note">記一筆</button><div id="who" hidden></div></header>
+<main><article id="box"></article><button id="look" aria-pressed="false">看圖</button></main></div>
+<div id="veil"></div><div id="tap"></div>
+<dialog id="dj"><h2 id="jt">直接跳到哪裡</h2><div class="row"><button id="jf" aria-pressed="false">快快玩：不用動手，按一下就過</button></div><div id="jl"></div><div class="row"><button id="j0">從頭做測驗</button><button class="go" id="jx">關起來</button></div></dialog>
+<dialog id="dn"><h2 id="nt">記一筆</h2><div class="row" id="tags"></div><textarea id="txt" aria-label="哪裡怪怪的" placeholder="哪裡怪怪的？不寫也可以"></textarea><div class="row"><button class="go" id="add">記下來</button><button id="copy">複製全部，貼給 Claude</button><button id="nx">關起來</button></div><p class="s" id="msg" role="status"></p><ul id="list"></ul></dialog>
+<script>
+{
+/* ── 每個地方 [底色, 字, 亮點]（給碎鏡子用）── */
+const C={sky:['#9aa0a6','#111417'],shop:['#a9bac6','#142430'],park:['#7a3560','#fff3e4'],door:['#f3bd6e','#2b1607'],lobby:['#bdb7aa','#23201b'],bar:['#6b1022','#f7dc9a'],white:['#fbfbf8','#1c1c1c'],street:['#3b5466','#eef5f8'],port:['#0f2d63','#ffc06a'],empty:['#b7b9bb','#17191b'],old:['#2b817a','#ffffff']};
+const S={shop:'日光燈的聲音、雨聲',park:'蟬聲、球場的人聲',sun:'遊樂園、球場的人聲',ward:'很安靜',door:'很安靜，只有敲門聲',lobby:'電梯的聲音',bar:'杯子聲、壓低的笑聲',night:'遠遠的車聲',street:'雨聲、腳步聲',port:'海浪、遠遠的鳴笛',empty:'細細的嗡嗡聲',roof:'風聲',old:'噴水池的水聲',white:'什麼聲音都沒有'};
+const I=(...c)=>c.map(x=>`<i class="${x}"></i>`).join('');
+const BG={white:I('flash')};
+const q=t=>({q:t}),c=t=>({c:t}),f=(w,t)=>({c:t,w});
+const PN={M:'莫曰',L:'沈亮',H:'阿灰',W:'施微'};
+const PIECE={1:'公園和醫院',2:'那一夜',3:'還不夠',4:'最後一夜',5:'超市',6:'港口'};
+const SEVEN={M:'半簷',W:'空城'};
+/* 阿灰的鏡子：「還不夠」碎成很多片（2–8） */
+const HP={1:'很久以前/的豫霖',2:'藍雨/情挑',3:'第一杯',4:'沒腳的/小鳥',5:'蛇和/螳螂',6:'蠶',7:'她沒/有來',8:'最後/一夜',9:'超市'};
+const ORDER={M:[1,2,7,5,6],L:[1,2,3,4,5],H:[1,2,3,4,5,6,7,8,9],W:[1,2,3,4,5,6,7]};
+const START={M:{a:1,b:7,c:5},L:{a:1,b:3,c:5},H:{a:1,b:2,c:9},W:{a:1,b:3,c:5}};
+const KC='5,5';
+/* ── 糖紙：每一片走完拿到的一句原句 ── */
+const WRAP={
+ M1:'因為我的眼前只有她，容不下自己。',M2:'為什麼你對我這麼好？總是陪著我？我每一次難過你都在？',M7:'也許不是要離開，只是為了再回來？',M5:'在時間的縫隙裡掙扎，雨還在下，雨，還在下。',M6:'那沉默順風而來，濕氣侵襲著單薄的心，再一點，攻破心房，再一點，凍結憂愁',
+ L1:'是阿，我最喜歡這種糖果。',L2:'不要這樣，你看著我！',L3:'至少我織了蠶絲才破壞的。',L4:'我要是…早點明白…就不會逼死他了…',L5:'你到底…想保留什麼？',
+ H1:'你永遠無法完全了解一個人。',H2:'感情從人而來，都需要循環，就當休息吧。',H3:'妳的夢還是我的？',H4:'就像喝了太多咖啡而造成的心悸',H5:'是不是這樣我才老看不清她的雙眼。',H6:'不喜歡。但還是要吃。',H7:'沒腳又不是鳥的也不多了。',H8:'真正醉了之後，所有回憶、情感都被放大，我無法逃避',H9:'好像有人說過說謊沒糖吃。',
+ W1:'好特別的糖果。',W2:'如果我是水，希望是雨。',W3:'有的時候，其實就在最相似的對面。',W4:'難道”他”指的是…？',W5:'她應該是不小心，在夢裡，偷了別人的回憶。',W6:'知道要過去了，這樣的一刻要過了，他們把握不住，只能回憶。',W7:'時機到了，妳便知道'};
+const kiss=q('曰將煙透過雙唇吹進微的口中，這冰涼又濕潤的雙唇是誰的，你我不分，你我難分。可惜鳴笛聲如此悠揚，依然淹沒不了，風中的秘密。');
+/* ── 卡片：[地方, [字], [按鈕]]　q＝小說原句　c＝Claude 補的 ── */
+const D={
+T:[
+ ['sky',[q('灰濛濛的天空，好像裂開了一道細縫…'),c('這個故事裡有人離開，也有人很難過。如果你現在也很難，先不玩沒關係。安心專線 1925，二十四小時有人接。')],['碰一下那道細縫']],
+ ['shop',[c('下雨了。'),c('你走進一家快要打烊的超市。收銀台後面，站著一個穿花襯衫的男人。'),c('他人中有一顆痣，好像在發光。')],['往裡面走']],
+ ['shop',[c('門口還在下雨。你沒有傘。')],[{l:'站在屋簷下，等人來接',k:'L'},{l:'脫下外套，給旁邊的人',k:'M'},{l:'說：「沒關係，不急。」',k:'H'},{l:'伸手，接一滴雨',k:'W'}]],
+ ['shop',[c('玻璃門起霧了。')],[{l:'擦出一個圓，看他來了沒',k:'L'},{l:'看玻璃上，別人的影子',k:'M'},{l:'隔著霧看，不擦',k:'H'},{l:'在霧上畫一個符號',k:'W'}]],
+ ['shop',[c('地上有一張銀色的糖紙，上面寫著：'),q('情人 DO YOU LOVE ME?')],[{l:'唸出來，問旁邊的人',k:'L'},{l:'摺好，藏進口袋',k:'M'},{l:'放回原來的地方，笑一下',k:'H'},{l:'翻到背面，看還有沒有字',k:'W'}]],
+ ['shop',[c('男人看著你，問：「今天過得怎麼樣？」')],[{l:'「不好。」',k:'L'},{l:'「還好。」',k:'M'},{l:'笑一笑：「你呢？」',k:'H'},{l:'想了很久，答不出來',k:'W'}]],
+ ['shop',[c('收銀台上有三樣東西。'),c('他說：「只能拿一樣。」')],[{l:'情人糖',b:'a',n:'l'},{l:'咖啡威士忌',b:'b',n:'y'},{l:'老鷹苦巧克力',b:'c'}]]],
+M0:[['shop',[c('你的口袋裡有一顆巧克力。包裝上有一隻老鷹。')],['剝開，放進嘴裡']],['sky',[q('他無意識的塞進了一顆苦巧克力'),c('天空裂開。有一面鏡子掉下來。'),c('「匡」的一響，碎了。')],['蹲下來看']],['map',[{rev:1}],['走進鏡子']]],
+L0:[['shop',[c('有一撮頭髮掉下來，擋住你的眼睛。')],['把髮梢塞到耳後']],['sky',[q('自然地把髮梢塞到耳後'),c('天空裂開。有一面鏡子掉下來。'),c('「匡」的一響，碎了。')],['蹲下來看']],['map',[{rev:1}],['走進鏡子']]],
+H0:[['shop',[c('玻璃上有你的影子。一身灰。')],['順一下眉毛']],['sky',[q('順了一下自己的眉毛，直摸到了太陽穴'),c('天空裂開。有一面鏡子掉下來。'),c('「匡」的一響，碎了。')],['蹲下來看']],['map',[{rev:1}],['走進鏡子']]],
+W0:[['shop',[c('你靠近玻璃，輕輕呼一口氣。整個窗子都起霧了。')],['在上面畫一個符號']],['sky',[q('她在上面寫著奇奇怪怪的符號'),c('天空裂開。有一面鏡子掉下來。'),c('「匡」的一響，碎了。')],['蹲下來看']],['map',[{rev:1}],['走進鏡子']]],
+/* ───── 莫曰 ───── */
+M1:[
+ ['park',[q('天空只剩最後一點殷紫色'),c('你揹著吉他，走進公園。她坐在長椅上。')],['「沈亮。」']],
+ ['park',[c('她沒有看你。')],[{l:'「今天球賽打得不錯。」',to:'a'},{l:'先坐下來，不說話',to:'b'}]],
+ ['park',[q('曰的嘴唇反覆輕輕張開又閉起'),q('「他沒來對不對？」')],['「今天遊樂園有個女孩中暑，手腕還流血了，他帶她去醫院。」']],
+ ['park',[q('「這是第一次了嗎？一天到晚都有女孩裝病阿，他每天都上當。」'),c('哥哥跑進來了。他手上有一顆糖。')],['看著她笑']],
+ ['park',[q('「走嘛！」亮笑了'),q('曰想凝視卻只能逃避。')],[{l:'「不了。」',to:'b',r:[q('曰轉身，沒有再回頭。')]},{l:'「沒關係！我跟朋友有約。」',to:'a',r:[q('曰轉身，沒有再回頭。')]}]],
+ ['black',[c('那天晚上，你做了一個夢。有個小女孩走過來。'),q('「你的眼怎麼那麼深呢？總是可以把自己藏到最後面。」')],['「妳走進我的夢裡啦。」']],
+ ['black',[c('她好像不知道自己是誰。')],['「妳看不到妳自己對吧？我看的到，妳才十二歲…」']]],
+M2:[
+ ['door',[c('夜裡，有人在敲門。'),q('「開門！開門！」')],['開門']],
+ ['door',[q('「妳怎麼喝成這樣？」'),q('「曰啊？」')],['扶她到沙發']],
+ ['door',[q('「等等回來，你每次都騙我！」')],['倒一杯熱茶']],
+ ['door',[q('亮皺起眉頭，輕輕啜泣起來。'),q('「曰，我們認識多久了？」')],[{l:'「五年半。」',to:'a'},{l:'低下頭',to:'b',r:[q('「你記得的，我知道你記得的，回答我。」'),q('「五年半。」')]}]],
+ ['door',[q('「那我跟你哥認識多久？」')],['「兩年。」']],
+ ['door',[q('「不要這樣，你看著我！」')],['看著她']],
+ ['black',[q('曰沒有思索，吻了亮，亮沒有拒絕…'),c('燈暗下來。')],['關上這一夜']]],
+M7:[
+ ['lobby',[c('你提著行李，走到公寓樓下的大廳。'),q('「又一個要離開半簷的人。」')],['「也許不是要離開，只是為了再回來？」']],
+ ['lobby',[q('「你知道人與之間最大的悲哀為何？」')],['「不知道…有緣無份？」']],
+ ['lobby',[q('「你永遠無法完全了解一個人。」')],['吃一顆口袋裡的苦巧克力']],
+ ['lobby',[q('「你不喝酒，對吧？」'),q('接著順了一下自己的眉毛，直摸到了太陽穴。')],[{l:'問他的名字',to:'c',r:[q('「你都要走了，重要嗎？」')]},{l:'站起來，等他說話',to:'b'}]],
+ ['lobby',[q('「你看我一身穿了什麼顏色？」')],['「灰。」']]],
+M5:[
+ ['shop',[q('他就這樣忘了這是第幾張紙鈔'),c('你在想一雙手。數錢，卻像彈琴。')],['從頭數：「一、二、三、四…」']],
+ ['street',[c('下班了。'),q('他撐著黑傘走了幾個街口，在拐彎的小店看見她在躲雨。')],['「怎麼沒趕快回家？」']],
+ ['street',[c('她低頭看著自己的腳。')],[{l:'「我…傘給妳吧。」',to:'b'},{l:'先把外套脫下來，披在她身上',to:'c'}]],
+ ['street',[q('「現在你什麼都沒了。」')],['「但…妳暖了…也有傘了。」']],
+ ['street',[q('「可你沒有。送我回去吧，再幾個街口，你就能拿回你的傘和外套了。」')],['一起走']],
+ ['street',[q('「施微。我叫施微。」')],['「莫曰。」']],
+ ['street',[q('曰往前走了，沒有撐傘')],['一直走']],
+ ['street',[c('你的外套，還披在她身上。')],[{l:'外套，就不拿了',to:'b'},{l:'明天下班，再去拿外套',to:'c'}]]],
+M6:[
+ ['port',[q('黑夜、橘黃路燈、深邃藍港口。'),q('港邊的風夾著濕氣特別的涼，那路燈昏暗一閃一爍，倒映出夜半裡憂愁的漸層。'),q('風聲大於腳步聲，聽不見，他們彼此一起向前的證明。'),c('♪ 這裡會放〈情人〉。')],['往前走']],
+ ['port',[c('她一直搓著手。'),q('「因為…我口袋很冰。」')],['把她的手放進自己口袋']],
+ ['port',[q('知道要過去了，這樣的一刻要過了，他們把握不住，只能回憶。')],['說出一個名字：「沈亮。」']],
+ ['port',[q('莫曰拋出了個名字，拋在風裡，吹起了秘密。'),q('火柴怎麼樣都劃不上')],['再劃一次']],
+ ['port',[q('施微靠近了莫曰的臉，擋住了風，火柴燒起來了'),c('她在等你說。'),f(s=>s.seen.M2,'話到嘴邊，你停了一下。')],['「我們都沒看清楚對方是誰。」']],
+ ['port',[q('施微慢慢地彎下身，輕輕地靠在他的肩膀旁，只是輕輕地。海風又吹來，又平息，已經不知多少回')],['再點一支菸']],
+ ['port',[q('「也給我一根吧！」'),q('曰的額頭與微的額頭相貼')],['…']],
+ ['black',[kiss],['…']],
+ ['port',[c('你站起來，伸手拉她。錢包從外套掉出來，她替你撿起來。'),c('她笑了一下。你什麼都沒發現。')],['送她回家']],
+ ['port',[q('他說不出，但他知道他必須離開這座城市了')],[{l:'想起公園那個傍晚',to:'a'},{l:'收拾行李，離開這裡',to:'b'},{l:'再待一下就好',to:'c'}]]],
+/* ───── 沈亮／沈蘊 ───── */
+L1:[
+ ['park',[q('路燈亮了起來'),c('你坐在長椅上，等一個人。')],[{l:'一直看著公園門口',n:'l',to:'a'},{l:'低頭看自己的球鞋',n:'y',to:'b'}]],
+ ['park',[c('走進來的人揹著吉他。不是他。'),q('「今天球賽打得不錯。」')],['「他沒來對不對？」']],
+ ['park',[q('「今天遊樂園有個女孩中暑，手腕還流血了，他帶她去醫院。」')],['「餓死我算了。」']],
+ ['park',[c('他跑進公園，喘著氣。'),q('云從口袋裡拿出情人糖。'),q('「對不起嘛！」')],['笑出來']],
+ ['ward',[c('第二天，你去醫院看那個女孩。她好小，好安靜。'),q('「妳說話了？餓不餓？有沒有什麼想吃的？」'),q('「糖…」')],['把自己的情人糖給她']],
+ ['sun',[c('決賽。'),q('亮在那一瞬間竟然恍神看著外面觀眾群的方向，當她回過神來時已經太遲，亮輸了。')],['「我再也不想見到你！永遠！我恨你！」']]],
+L2:[
+ ['door',[c('你喝了酒。走到他們家門口。')],['敲門：「開門！開門！」']],
+ ['door',[q('「妳怎麼喝成這樣？」')],['「曰啊？」']],
+ ['door',[q('「妳來找我哥吧，他還沒回來，妳先進來坐一下吧！應該等等回來。」')],['「等等回來，你每次都騙我！」']],
+ ['door',[c('他端來一杯熱茶。')],[{l:'捧著，等它涼',to:'a'},{l:'一口喝完',to:'b'}]],
+ ['door',[q('亮皺起眉頭，輕輕啜泣起來。')],['「曰，我們認識多久了？」']],
+ ['door',[q('「五年半。」')],['「那我跟你哥認識多久？」']],
+ ['door',[q('「兩年。」'),q('曰凝視著亮，又迅速低下頭。')],['「不要這樣，你看著我！」']],
+ ['black',[q('曰沒有思索，吻了亮，亮沒有拒絕…'),c('燈暗下來。')],['關上這一夜']]],
+L3:[
+ ['black',[q('在醫院長廊的盡頭，被碩大的黑影吞噬。')],['往前走']],
+ ['bar',[q('沈蘊不知道點什麼，傻傻地坐在吧台的高腳椅一會兒。'),q('「介意我請妳一杯嗎？」')],['搖搖頭，不介意']],
+ ['bar',[c('第六個月。'),q('「怎麼稱呼？」')],['「沈蘊。」']],
+ ['bar',[q('「死了之後想去哪？」')],['「夢裡。」']],
+ ['bar',[q('「妳的夢還是我的？」'),c('第八個月。你們在猜，對方是什麼動物。')],['「你是蛇。」']],
+ ['bar',[q('「螳螂。螳臂擋車！」'),c('第九個月，他改口了。'),q('「妳是蠶。」'),q('「不過妳在變成蛾之前會先毀掉自己。」')],['「答對沒有糖吃的。」']],
+ ['bar',[q('灰從口袋裡拿出情人糖')],[{l:'在糖上多看一眼',n:'l',to:'a',r:[q('蘊先是快速地凝視了一眼，那眼神很快就消逝了')]},{l:'笑著剝開包裝紙',n:'y',to:'b',r:[q('灰看蘊笑著，一邊剝開包裝紙。')]}]],
+ ['night',[c('回家路上，你買了一塊巧克力，包裝上有一隻老鷹。你們坐在信箱下面，一起吃。'),q('蘊關上門後，隔著鐵門的格子，看著灰。')],[{l:'「苦嗎？」',to:'c',r:[q('「妳是說我還是巧克力？」')]},{l:'笑了一下，就一下',to:'b'}]],
+ ['bar',[c('第十個月，你沒有去。你請酒保帶一句話。')],['「至少我織了蠶絲才破壞的。」']]],
+L4:[
+ ['bar',[c('聖誕節前夕。你又碰見他了。'),q('「忘得好，咖啡威士忌兩杯，威士忌雙倍。」')],['「三倍！」']],
+ ['bar',[q('「愛是什麼呢？」')],['「人是怎麼來的？」']],
+ ['bar',[q('「因為慾望或出於無奈。」'),c('你好像有點醉了。')],['「愛也是。」']],
+ {w:s=>s.y>s.l,x:['bar',[c('你看著他，看了很久。'),q('「我叫阿灰。」')],['「不是。」「你叫越深。」']]},
+ {w:s=>s.y>s.l,x:['bar',[q('蘊輕輕想推開深，卻被深一把緊緊抱住')],['「我要是…早點明白…就不會逼死他了…」']]},
+ {w:s=>s.y<=s.l,x:['bar',[c('滿地都是情人糖的糖紙。'),q('沈亮站起來，灰扶著她')],['輕輕推開他']]},
+ {w:s=>s.y<=s.l,x:['bar',[q('灰卻一把緊緊抱住了沈亮。')],['「我要是…早點明白…就不會逼死他了…」']]},
+ ['white',[q('一種起伏的情緒'),c('有一道光。白得什麼都看不見。')],['閉上眼睛']]],
+L5:[
+ ['street',[q('1997年，蘊從很冷的地方回來了，她想去喝杯咖啡威士忌。沒有〝還不夠〞了，只有一家情人糖超市。')],[{l:'站著，找那塊舊招牌',to:'b'},{l:'先回家',to:'c'}]],
+ ['shop',[q('1998年，情人糖超市要收起來了，說是清倉大拍賣，蘊想不如進去看看，這是她第一次走進去情人糖。')],[{l:'拿起一顆情人糖',to:'a'},{l:'找有沒有咖啡威士忌',to:'b'},{l:'拿起一塊老鷹苦巧克力',to:'c'}]],
+ ['shop',[q('「蘊。」'),q('蘊站著不敢轉頭。')],['轉頭']],
+ ['shop',[q('是那種苦巧克力的味道')],['「你是阿灰還是越深？」']],
+ ['shop',[q('「那就要看是我苦還是巧克力苦？」')],['「巧克力。」']],
+ ['shop',[q('「想喝杯咖啡威士忌嗎？」')],['「三倍威士忌的話。」']],
+ ['shop',[q('「那跟我來吧！」'),{two:1}],['跟他走']]],
+/* ───── 阿灰／越深 ───── */
+H1:[
+ ['old',[c('（暫時的字，等作者寫。）'),c('很久以前的豫霖。大家叫你越深。'),c('有個很小的女孩，常跟著你玩。她叫施微。')],['陪她玩水']],
+ ['old',[c('後來，她很早就離開豫霖了。'),c('你坐在噴水池旁邊，等另一個人。')],['等']],
+ ['old',[c('她來了。你不認得這張臉。'),c('可是她笑了。你認得那個笑。')],['跟她說話']],
+ ['old',[c('她又不見了。'),c('下一次來的，又是一張新的臉。笑，還是一樣。')],[{l:'問她：「我們見過嗎？」',to:'a'},{l:'什麼都不問',to:'b'}]],
+ ['old',[q('就只得突然消失'),c('這次，你等了好久好久。')],[{l:'再等一次',to:'a',r:[c('沒有人來。')]},{l:'站起來',to:'c',r:[c('水聲還在後面。')]}]],
+ ['lobby',[q('越深在多次心傷之後，遠走他鄉來到半簷，一待就是好幾年。')],['改一個名字']]],
+H2:[
+ ['bar',[c('你回到豫霖。現在，大家叫你阿灰。'),c('酒吧的沙發上，坐著施微。她長大了，要跟晨結婚。')],['「哈哈！晨，要討冰山美人開心不容易阿。」']],
+ ['bar',[q('「阿灰，冰山美人至少慢慢融化，你的烈火情人燒完連灰燼都不見囉！」')],['「感情從人而來，都需要循環，就當休息吧。」']],
+ ['bar',[q('「灰，別介意。」')],['「不會的。晨的個性我們大夥都知道的，沒有惡意。」']],
+ ['bar',[q('「微！賭場有點事，我先趕過去！灰，微再麻煩你了！」')],['向酒保比個手勢']],
+ ['bar',[q('灰向酒保比個手勢，沒多久，酒保端來一杯藍雨情挑。'),c('她只愛喝這一杯。')],['陪她喝完，送她回家']],
+ ['night',[q('「阿灰，我總覺得我記不太得一些事。」')],['「妳小時候跟我一樣在豫霖長大。」']],
+ ['night',[q('「我們小時候就認識？」'),q('「我們一起玩過，不過畢竟你那時還小，所以沒長記性。')],['「那就別想了吧，對了，和晨的婚禮若有要幫忙的都儘管說。」']],
+ ['night',[c('她一直看著手上的鑽戒。'),q('「灰，我記得你似乎跟我說過一個故事，有關豫霖鑽石的由來。可以再說一次嗎？」')],['「嗯…可以啊。」']],
+ ['night',[q('「豫霖從前有一個噴水池，噴水池裡有一個守護神'),q('但有一天，守護神愛上了一位男子，但這違反了禁忌，所以她要受到封印的處罰。')],['慢慢說完']],
+ ['night',[q('「難道這鑽石不是詛咒，因為她忌妒人類才能相愛。那你呢？相信嗎？」')],['「不知道，畢竟這只是傳說。」']],
+ ['night',[q('「也許吧。那你會送鑽石給你愛的人嗎？」')],[{l:'想起噴水池，才開口',to:'a',r:[q('「我想我沒有這個煩惱。」'),q('灰從容地笑裡有一絲苦味。')]},{l:'看著前面的路，笑一笑',to:'b',r:[q('「我想我沒有這個煩惱。」'),q('灰從容地笑裡有一絲苦味。')]}]],
+ ['night',[c('你送她到家，再開回酒吧。'),q('抬頭一望招牌，名為「還不夠」，灰一陣苦笑')],['推開門']]],
+H3:[
+ ['bar',[q('他一眼就看見沈蘊。')],['「介意我請妳一杯嗎？」']],
+ ['bar',[c('她輕輕搖頭，表示不介意。')],[{l:'笑笑地離開',n:'h',to:'b'},{l:'走開以前，再看她一眼',n:'d',to:'c'}]],
+ ['bar',[c('第六個月，她又穿了一樣的衣服。')],['「妳好，我叫阿灰。」']],
+ ['bar',[q('「你好，謝謝你的兩杯咖啡威士忌。」')],['「怎麼稱呼？」']],
+ ['bar',[q('「沈蘊。」')],['「死了之後想去哪？」']],
+ ['bar',[q('「夢裡。」')],['「妳的夢還是我的？」']]],
+H4:[
+ ['bar',[c('第七個月。你又替她點了一杯。'),q('「是不是每個男人都喜歡當沒腳的小鳥？」')],['「其實我也沒腳的。」']],
+ ['bar',[q('「我看得出來啊…」')],['兩個人一起開口']],
+ ['bar',[q('「不過(我/你)不是鳥。」兩人異口同聲地說了。')],['送她回家']],
+ ['night',[q('蘊突然回頭後盯著灰幾秒'),q('「我知道，不過我下個月再告訴你，你是什麼。」')],[{l:'側著臉，不正眼看她',n:'h',to:'b',r:[q('「我也會告訴妳的。」')]},{l:'看著她的眼神',n:'d',to:'c',r:[q('「我也會告訴妳的。」')]}]],
+ ['night',[q('那樣的眼神，使得灰持續呼吸著')],['深呼吸']]],
+H5:[
+ ['bar',[c('第八個月。'),q('「你是蛇。」')],['淡淡地笑']],
+ ['bar',[q('「不過你沒毒的。」')],['「哇，對我那麼好。」']],
+ ['bar',[q('「我怕你講我是蠍嘛！」')],['「螳螂。螳臂擋車！」']],
+ ['bar',[q('「你是車嗎？」')],['「我不是。車是愛情。在現在這種求愛過份的時代呢，妳還想抵擋對愛情的渴望，不簡單。」']],
+ ['bar',[q('蘊的眼神也含笑地回應著灰，灰喜歡看著這樣的蘊')],[{l:'先轉頭，喝一口酒',n:'h',to:'b',r:[q('但灰還是先轉頭了。')]},{l:'想抓住她的手',n:'d',to:'c',r:[q('灰想一把抓住蘊的手，他忍下來了')]}]],
+ ['bar',[q('「我該送妳回家了。」')],['替她披上披風']],
+ ['bar',[q('灰看著蘊的睫毛，算長、不特別捲，但是很密。灰心想，是不是這樣我才老看不清她的雙眼。')],['送她回家']],
+ ['night',[q('隔著鐵門的格子，灰看見蘊上樓梯的模樣，好像黑白電影裡的大明星。')],[{l:'看向自己的車',n:'h',to:'b'},{l:'一直看著樓梯',n:'d',to:'c'}]]],
+H6:[
+ ['bar',[c('第九個月。你改口了。')],['「妳是蠶。」']],
+ ['bar',[q('「你想說什麼？」')],['「不過妳在變成蛾之前會先毀掉自己。」']],
+ ['bar',[c('她看過來了。')],[{l:'看她的睫毛',n:'h',to:'b',r:[q('看不到，灰什麼也看不到')]},{l:'看著她，不閃躲',n:'d',to:'c',r:[q('灰沒有閃躲蘊的眼神，蘊反而側了臉。')]}]],
+ ['bar',[q('「答對沒有糖吃的。」')],['「怎麼會沒有？」']],
+ ['bar',[q('「但說謊的人是沒糖吃的。」')],['「我認輸。糖給妳，告訴我，妳什麼時候知道的？」']],
+ ['night',[c('回去的路上，她買了一塊巧克力。包裝上有一隻老鷹。'),q('「現在一起吃了吧。」')],['「怕我不讓妳賒帳啊？」']],
+ ['night',[q('「因為我發現你有毒了嘛。」'),c('你們坐在地上，靠著牆。頭上是信箱。')],['「妳喜歡吃這種的嗎？」']],
+ ['night',[q('「不喜歡。但還是要吃。」'),q('小小的角落裡，流竄的是彼此的呼吸。')],[{l:'先轉過頭，慢慢站起來',n:'h',to:'b',r:[q('「妳該上去了。」')]},{l:'再坐一會兒，才開口',n:'d',to:'c',r:[q('「妳該上去了。」')]}]],
+ ['night',[c('她關上門，隔著鐵門看你。'),q('「苦嗎？」')],['「妳是說我還是巧克力？」']],
+ ['night',[q('「那哪種比較苦？」')],['「這個要妳下次告訴我…妳聰明嘛！再見！」']]],
+H7:[
+ ['bar',[q('第十個月，蘊沒去，灰不感到意外。')],['再等一個小時']],
+ ['bar',[c('酒保走過來。'),q('「你是不是認識一個叫沈蘊的女人？」')],['「嗯。」']],
+ ['bar',[q('「她有話留給你。」')],['「給我一杯純威士忌不加冰塊。我喝完再告訴我。」']],
+ ['bar',[q('灰慢慢地喝，看著談話的男男女女')],['「我知道是我自找的。」']],
+ ['bar',[q('「至少我織了蠶絲才破壞的。」'),q('「她有織完嗎？」')],[{l:'禮貌地笑一笑',n:'h',to:'b'},{l:'想起另一個不見的人',n:'d',to:'a'}]],
+ ['bar',[q('「阿灰，不留話給她嗎？」')],['「沒腳又不是鳥的也不多了。」']]],
+H8:[
+ ['bar',[c('聖誕節前夕。你們又碰上了。'),q('「你臉上像是寫著，沒腳又不是鳥的也不多了。」')],['「這樣也被妳猜出來？」']],
+ ['bar',[q('「所以你到底相不相信聖誕老人？」')],['「信。」']],
+ ['bar',[c('你們對看了一會。')],[{l:'側過臉，喝一大口',n:'h',to:'b',r:[q('灰側過臉喝了一大口。'),q('「現在不會了。」')]},{l:'看著她：「那妳呢？」',n:'d',to:'c',r:[q('「現在不會了。」')]}]],
+ ['bar',[q('「為了愛。」')],['「愛是什麼呢？」']],
+ ['bar',[q('「人是怎麼來的？」')],['慢慢地，把最後一口喝光']],
+ ['bar',[q('「你叫什麼？」')],['「我叫阿灰。」']],
+ ['bar',[q('「不是。」蘊搖搖手指。'),q('「你叫越深。」'),q('一秒，甚至不到一秒，阿灰停止笑意')],['繼續笑著']],
+ ['bar',[q('灰再也不想逃避對蘊的渴望。')],['抱住她']],
+ ['bar',[q('「我要是…早點明白…就不會逼死他了…」'),q('好久好久，深才慢慢鬆開她')],['看著她的眼睛']],
+ ['white',[q('兩人之間，一種起伏的情緒夾帶白剎的光芒…')],['閉上眼睛']]],
+H9:[
+ ['shop',[c('超市要收起來了。你留了鬍子。'),c('她站在貨架前面，背對著你。')],['「蘊。」']],
+ ['shop',[q('蘊站著不敢轉頭。')],['再叫一次：「蘊。」']],
+ ['shop',[q('「你是阿灰還是越深？」')],['「那就要看是我苦還是巧克力苦？」']],
+ ['shop',[q('「巧克力。」')],['「好像有人說過說謊沒糖吃。」']],
+ ['shop',[q('「你到底…想保留什麼？」')],[{l:'想起噴水池的水聲',to:'a',r:[q('「想喝杯咖啡威士忌嗎？」')]},{l:'想起最後那一夜',to:'b',r:[q('「想喝杯咖啡威士忌嗎？」')]},{l:'只看著現在的她',to:'c',r:[q('「想喝杯咖啡威士忌嗎？」')]}]],
+ ['shop',[q('「三倍威士忌的話。」')],['「那跟我來吧！」']],
+ ['shop',[q('深笑了，發自內心的笑。'),{two:1}],['一起走']]],
+/* ───── 施微 ───── */
+W1:[
+ ['sun',[q('她坐在一個會旋轉的飛椅上'),c('太陽好刺眼。椅子好高，人也好高。'),q('「小姐，妳沒事吧，我扶妳下來。」')],['伸出手']],
+ ['ward',[c('他帶你去醫院。'),q('施微看到醫生的臉孔馬上驚恐了起來。'),c('醫生身上，一點光都沒有。')],['躲到後面']],
+ ['ward',[c('有個綁著高馬尾的姊姊來看你。'),q('亮把情人糖遞給微')],['放進嘴裡']],
+ ['ward',[q('「呀，裡面是什麼？」'),q('「是情人糖阿，裡面包巧克力，妳沒吃過嗎？」')],['搖搖頭']],
+ ['sun',[c('你去看她比賽。'),q('她感到自己的口袋扎疼自己的大腿')],['拿出那面鏡子']],
+ ['street',[c('鏡子裡在下雨。有兩個人的背影。'),q('女子穿著紫紅色的金框高跟鞋'),q('微嚇了一跳，那不正是自己嗎？')],[{l:'趕緊把鏡子收起來',go:9,to:'a'},{l:'再看一眼',to:'c'}]],
+ ['black',[c('全黑。'),c('雨聲。高跟鞋的聲音。'),c('你長大了。')],['往前走']],
+ ['street',[q('長街依稀沒有盡頭，黑夜鋪敘著寂寥的氣息，天上一顆星都看不見。'),c('旁邊有一個人，陪你走。')],['停下來']],
+ ['sun',[c('太陽還是很刺眼。你還是小小的。'),c('你只記得，好像下過雨。'),q('這是一把照出夢境的鏡子嗎？')],['把鏡子放回口袋']]],
+W2:[
+ ['black',[c('你走進一個人的夢裡。他坐在公園，大大的，很安靜。'),q('「妳不會灼傷的。妳的心是一瓢水，在哪都行。」')],['「如果我是水，希望是雨。」']],
+ ['black',[q('「妳看不到妳自己對吧？我看的到，妳才十二歲…」'),c('口袋裡的鏡子，霧散開了。')],['看看自己']],
+ ['street',[c('你醒了。天黑了，有東西從天上掉下來。')],['「哇！是雨！」']],
+ ['street',[q('「妳沒見過啊？」'),q('「別玩了，都淋濕了！」'),c('他拿外套蓋住你的頭，像個大哥哥。')],['躲到屋簷下']],
+ ['black',[q('「匡」的一響，鏡子掉在地上摔個粉碎')],['蹲下來撿']],
+ ['door',[c('你站在一扇門旁邊。有人在敲門。'),q('「開門！開門！」'),c('門裡有兩個影子，越來越近。')],[{l:'跑過去',to:'a'},{l:'大喊：「不！」',to:'d'}]],
+ ['door',[q('曰和亮聽不見，微揮舞著雙手，但她無法觸摸。'),c('燈暗下來。'),q('那面鏡子給妳看見的，都是真的！')],['往後退']]],
+W3:[
+ ['black',[q('她看到鏡子中一片暗紅色，緩慢而深沉的氛圍'),c('你走進去。你長大了，手上有一只鑽戒。')],['睜開眼睛']],
+ ['bar',[q('「怎麼樣？」'),c('那個人輕踏了右腳兩下。他是你的未婚夫。')],['「還可以。」']],
+ ['bar',[c('旁邊的人叫阿灰。晨笑他，他也只是笑。'),q('「感情從人而來，都需要循環，就當休息吧。」')],['「灰，別介意。」']],
+ ['bar',[c('晨先走了。'),q('灰向酒保比個手勢，沒多久，酒保端來一杯藍雨情挑。'),q('看著那顆痣，讓她想起一些似乎不存在過的畫面')],['慢慢喝完']],
+ ['night',[c('阿灰開車送你回家。')],['「阿灰，我總覺得我記不太得一些事。」']],
+ ['night',[q('「妳小時候跟我一樣在豫霖長大。」')],['「我們小時候就認識？」']],
+ ['night',[q('「我們一起玩過，不過畢竟你那時還小，所以沒長記性。'),c('你看著手上的鑽戒。今天的光，有一點奇怪。')],['「灰，我記得你似乎跟我說過一個故事，有關豫霖鑽石的由來。可以再說一次嗎？」']],
+ ['night',[q('「豫霖從前有一個噴水池，噴水池裡有一個守護神'),q('但有一天，守護神愛上了一位男子，但這違反了禁忌，所以她要受到封印的處罰。')],[{l:'「總覺得不太合理。」',to:'d'},{l:'看著車窗外，聽他說完',to:'b'}]],
+ ['night',[c('你問他相不相信。'),q('「不知道，畢竟這只是傳說。」')],['「也許吧。那你會送鑽石給你愛的人嗎？」']],
+ ['night',[q('「我想我沒有這個煩惱。」'),q('灰從容地笑裡有一絲苦味。')],['看著窗外的黑']],
+ ['night',[q('「就那麼喜歡藍雨情挑？」')],['「陽光對我來說並不奢侈，只是陌生。濕冷的調性，好似不知在何時進入我骨髓。」']],
+ ['bar',[q('也偶爾會看見灰和一個女人一起，灰看起來有種說不出的思緒暗湧著')],['遠遠地看著他們']],
+ ['bar',[c('鑽戒不見了。你去問酒保。'),q('有的時候，其實就在最相似的對面。')],[{l:'看著鏡子裡的自己',to:'d'},{l:'轉頭看後面',to:'b',r:[c('後面什麼都沒有。只有鏡子裡的你，也在看你。')]}]],
+ ['bar',[c('鏡子裡的你，和你一模一樣。')],['把手伸進去']],
+ ['bar',[q('鏡子流動著鑽石般的彩色光芒，而且她摸到了鑽戒')],['戴上']]],
+W4:[
+ ['night',[q('在無人且微涼的路上行駛，她只聽到自己的心跳聲'),c('你要去找酒保。')],['推開「還不夠」的門']],
+ ['bar',[q('只見灰和沈亮看起來都醉了，時而嬉鬧時而交談，還有那滿地的情人糖紙屑。')],['再走近一點']],
+ ['bar',[q('總是如此彬彬有禮的灰竟然也有這樣的時刻'),q('她卻聽到沈亮說：「我要是…早點明白…就不會逼死他了…」')],['「他」是誰？']],
+ ['white',[q('就在此時一道白剎的光芒出現')],['舉起手上的鑽戒']],
+ ['white',[q('微趕緊舉起手中的鑽戒向黑靈照去'),c('你也好痛。')],['不要閉上眼睛']]],
+W5:[
+ ['black',[c('雨聲。'),c('你走路的聲音變了，是高跟鞋。')],['走出去']],
+ ['shop',[q('女子走出超市，離了超市幾公尺遠了，她回過頭，輕輕一瞥'),c('收銀台的那個人，一直在想事情。')],['繼續走']],
+ ['street',[c('又下雨了。你在小店的屋簷下躲雨。'),q('「怎麼沒趕快回家？」')],[{l:'低頭看著自己的腳',to:'b'},{l:'抬頭，看著他',to:'c'}]],
+ ['street',[q('「我…傘給妳吧。」')],['「別。」']],
+ ['street',[c('他把外套也給你了。')],['「現在你什麼都沒了。」']],
+ ['street',[q('「但…妳暖了…也有傘了。」'),c('你請他送你回家。')],['「施微。我叫施微。」']],
+ ['street',[q('「莫曰。」'),c('他的外套還在你身上。家裡有一只鑽戒。'),q('她拿著鑽戒走向冰箱，要把鑽戒冰在冰塊裡。')],['關上冰箱']]],
+W6:[
+ ['port',[q('黑夜、橘黃路燈、深邃藍港口。'),q('港邊的風夾著濕氣特別的涼，那路燈昏暗一閃一爍，倒映出夜半裡憂愁的漸層。'),q('風聲大於腳步聲，聽不見，他們彼此一起向前的證明。'),c('♪ 這裡會放〈情人〉。')],['往前走']],
+ ['port',[q('「為什麼不放口袋裡？」')],['「因為…我口袋很冰。」']],
+ ['port',[q('他笑了，然後把施微的手放進自己口袋'),q('「沈亮。」莫曰拋出了個名字'),f(s=>s.seen.W1,'你想起一顆糖。')],['聽他說']],
+ ['port',[q('火柴怎麼樣都劃不上')],['靠近他，用手擋住風']],
+ ['port',[q('那火光照亮了彼此的臉'),q('「我們都沒看清楚對方是誰。'),f(s=>s.seen.W2,'你想起那扇門。')],['不說話']],
+ ['port',[c('他哭了。')],[{l:'輕輕靠在他的肩膀旁',to:'c',r:[q('只是輕輕地。海風又吹來，又平息，已經不知多少回')]},{l:'拿出手帕',to:'b',r:[q('輕輕地撫著他臉上的淚痕')]}]],
+ ['port',[q('曰的額頭與微的額頭相貼')],['…']],
+ ['black',[kiss],['…']],
+ ['port',[c('他的錢包從外套掉出來。'),q('微撿起時，不小心看到了裡面的照片，背脊都涼了，她只能保持平靜。')],[{l:'翻到照片後面',to:'a',r:[q('沈亮的獨照'),c('是那個給過你糖的人。')]},{l:'放回去',to:'c'}]],
+ ['port',[c('到家了。你盡量自然地笑。')],['「我明天可以去超市買東西嗎？」']]],
+W7:[
+ ['empty',[q('在這裡，只要你停住呼吸，就可以聽到空氣中分子撞擊的聲音，在你的耳邊嗡嗡作響。')],['停住呼吸']],
+ ['empty',[c('這是你出生的地方。'),q('「微，小微，妳在哪？」')],[{l:'「我在這裡。」',to:'d'},{l:'不回答',to:'a',r:[q('她是被遺棄的。')]}]],
+ ['empty',[q('發現彩色的光芒是從樹的空洞中射出')],['把手伸進去']],
+ ['empty',[q('她摸到一片東西'),c('是一面雕花鏡。有個男孩對你伸出手。')],['握住他的手']],
+ ['roof',[c('太陽好亮，什麼都看不清楚。'),c('你又變回小小的。他在前面。'),q('她必須跟著他，阻止這一切。')],['跑']],
+ ['roof',[q('「不！」施微從來沒有這麼大聲喊叫過')],['再跑']],
+ ['white',[c('來不及。')],['…']],
+ ['empty',[c('你哭了。'),q('施微的淚珠，竟一點一滴的在修補空城')],['「是嗎？但也許這一切都是最好的安排。」']],
+ ['old',[c('空城有顏色了。'),q('「微，小微，妳在哪？」')],['「我在這呢！奶奶！我在這裡呢！」']]],
+/* ───── 結局 ───── */
+Z:[
+ ['empty',[c('四個人都走完了。鏡子拼好了。'),c('翻到背面，那些看不懂的刻痕，現在是五個字。')],['唸出來：「情人糖超市」']],
+ ['sky',[q('不知道為什麼，她突然又轉頭看了一下窗外的景色'),q('空城的天空竟然出現了裂痕…')],['回到第一頁']]]};
+const ITEM={a:'情人糖',b:'咖啡威士忌',c:'老鷹苦巧克力',d:'雕花鏡'};
+/* 人 → 走到哪一個 → [名字, 地方, 字] */
+const END={
+M:{a:['那個夏天','park',[q('天空只剩最後一點殷紫色'),c('你又坐到她旁邊。哥哥遲到了，可是他跑進來了，口袋裡有一顆糖。'),c('有一句話，你留在吉他裡。沈亮還是沈亮，〈情人〉還在唱。')]],
+ b:['半簷的大廳','lobby',[q('「也許不是要離開，只是為了再回來？」'),c('你提著行李，又坐在那張沙發上。沒有人問你從哪裡來。')]],
+ c:['港口的那個晚上','port',[q('但現在他只想占有這恬靜的波光似水。'),c('超市還開著，雨還在下，你們還在港邊。'),c('那句話，你沒有再說一次。')]]},
+L:{a:['那個夏天','park',[q('「走嘛！」亮笑了'),c('他每次都遲到，可是他每次都會來。'),c('停在那個夏天。〈情人〉還在唱，你還是沈亮。')]],
+ b:['第一場雪之前','bar',[q('兩人大笑著，一直到咖啡威士忌來了'),c('停在酒保出門買糖的那幾分鐘。糖紙還沒落地，雪還沒下。')]],
+ c:['三倍威士忌','shop',[q('蘊到了深的家，等待著深調配的咖啡威士忌'),c('停在他背對著你，慢慢調那一杯的時候。你沒有再問他叫什麼名字。')]]},
+H:{a:['噴水池旁邊','old',[c('（暫時的字，等作者寫。）'),c('你又坐在噴水池旁邊。這次來的是哪一張臉，都沒有關係。'),c('停在她快要笑的那一刻。')]],
+ b:['第一場雪之前','bar',[q('他看著，他無法不看這樣的蘊。'),c('你們像小孩子一樣，鬧著說要吃情人糖。'),c('停在酒保出門買糖的那幾分鐘。糖紙還沒落地，雪還沒下。')]],
+ c:['她轉過頭來','shop',[q('蘊轉頭了。'),c('外面在清倉大拍賣。你叫了她的名字，她聽見了。'),c('停在你抓住她的手，要走出去的那一刻。')]]},
+W:{a:['那個夏天','sun',[q('她坐在一個會旋轉的飛椅上'),c('那個姊姊又給你一顆糖。你永遠小小的，誰也不認得長大的你。'),c('停在那個夏天。誰都還沒有離開。')]],
+ b:['第一場雪之前','bar',[q('將藍雨情挑慢慢喝完'),c('阿灰和她在笑。你坐在旁邊，沒有人問你記不記得。'),c('停在酒保出門買糖的那幾分鐘。糖紙還沒落地，雪還沒下。')]],
+ c:['港口的那個晚上','port',[q('接著他們相視而笑'),c('超市還開著，雨還在下，你們還在港邊。'),c('他的錢包，還沒有掉出來。')]],
+ d:['時間暫停','empty',[q('在這裡，只要你停住呼吸，就可以聽到空氣中分子撞擊的聲音，在你的耳邊嗡嗡作響。'),c('沒有溫度，沒有時間。什麼都不會再失去，也什麼都不會再發生。')]]}};
+/* ── 要動手的卡 ── [怎麼動, 設定] ── */
+const G={
+'M0.1':['slide',{t:'老鷹',r:'苦巧克力'}],'L0.1':['slide',{t:'髮梢',r:'耳後'}],'H0.1':['slide',{t:'眉毛',r:'太陽穴'}],'W0.1':['draw',{}],
+'M0.2':['pick',{c:'shard',w:['碎','片','碎','片']}],'L0.2':['pick',{c:'shard',w:['碎','片','碎','片']}],'H0.2':['pick',{c:'shard',w:['碎','片','碎','片']}],'W0.2':['pick',{c:'shard',w:['碎','片','碎','片']}],
+'M1.4':['hold',{f:'gaze'}],
+'M2.1':['slide',{t:'門把',r:'開門'}],'M2.2':['drag',{t:'她',to:'沙發'}],'M2.3':['hold',{f:'pour',g:'tea'}],
+'M7.3':['slide',{t:'老鷹',r:'苦巧克力'}],
+'M5.1':['tapn',{w:['一、','二、','三、','四…']}],'M5.5':['drag',{t:'黑傘',to:'兩個人中間'}],'M5.7':['tapn',{w:['踏','踏','踏','踏']}],
+'M6.1':['tapn',{c:'wind',w:['沙','沙','沙']}],'M6.2':['drag',{t:'她的手',to:'我的口袋'}],'M6.4':['slide',{t:'火柴',r:'嚓',n:2}],
+'L1.5':['drag',{t:'情人糖',to:'她的手心'}],
+'L2.1':['tapn',{c:'knock',w:['叩','叩','叩！']}],
+'L3.2':['shake',{t:'搖搖頭'}],
+'L4.8':['hold',{f:'eyes'}],
+'L5.3':['slide',{t:'轉頭',r:'背後'}],'L5.7':['tapn',{w:['踏','踏','踏']}],
+'H1.1':['pick',{c:'drop',w:['水','水','水','水']}],'H1.2':['hold',{f:'wait',ms:1900}],
+'H2.12':['slide',{t:'門把',r:'還不夠'}],'H3.1':['drag',{t:'咖啡威士忌',to:'她面前'}],'H4.5':['hold',{f:'breath',ms:1500}],
+'H5.6':['drag',{t:'披風',to:'她的肩膀'}],'H6.1':['slide',{t:'眉毛',r:'太陽穴'}],'H6.4':['drag',{t:'情人糖',to:'她的手'}],'H6.7':['slide',{t:'老鷹',r:'苦巧克力'}],
+'H7.1':['hold',{f:'wait',ms:1900}],'H7.4':['hold',{f:'drink',g:'am'}],'H8.5':['hold',{f:'drink',g:'am'}],'H8.10':['hold',{f:'eyes'}],
+'H9.7':['tapn',{w:['踏','踏','踏']}],
+'W1.3':['slide',{t:'糖紙',r:'巧克力'}],'W1.4':['shake',{t:'搖搖頭'}],'W1.7':['tapn',{w:['喀','喀','喀']}],'W1.9':['drag',{t:'鏡子',to:'口袋'}],
+'W2.2':['wipe',{r:'你'}],'W2.3':['pick',{c:'drop',w:['雨','雨','雨','雨','雨']}],'W2.4':['drag',{t:'我',to:'屋簷下'}],'W2.5':['pick',{c:'shard',w:['碎','片','碎','片','碎']}],'W2.7':['drag',{t:'我的手',to:'他們',miss:1,l:'伸手去碰他們'}],
+'W3.1':['hold',{f:'wake'}],'W3.4':['hold',{f:'drink',g:'blue'}],'W3.14':['hold',{f:'iris'}],'W3.15':['drag',{t:'鑽戒',to:'無名指'}],
+'W4.1':['slide',{t:'門把',r:'還不夠'}],'W4.2':['pick',{c:'candy',w:['情人','DO','YOU','LOVE','ME?']}],'W4.4':['hold',{f:'iris'}],
+'W5.1':['tapn',{w:['喀','喀','喀']}],'W5.7':['drag',{t:'鑽戒',to:'冰塊',l:'把鑽戒冰進冰塊裡'}],
+'W6.1':['tapn',{c:'wind',w:['沙','沙','沙']}],'W6.4':['hold',{f:'fire'}],
+'W7.1':['hold',{f:'breath',ms:1500}],'W7.3':['hold',{f:'iris'}],'W7.4':['drag',{t:'我的手',to:'他的手'}]};
+const HOW={hold:'按住不放',drag:'用手拖過去',slide:'從左邊滑到右邊',pick:'一個一個碰',tapn:'點一點',wipe:'用手把霧擦掉',draw:'在霧上隨便畫',shake:'抓著，左右搖一搖'};
+/* ── 光：這幾張的光不一樣 ── */
+const FX={'M0.2':'shat','L0.2':'shat','H0.2':'shat','W0.2':'shat','M6.5':'fire','W6.5':'fire','L2.1':'shut','M2.1':'shut'};
+/* 同一種彩光，一直在帶路（不說破） */
+const SOUL=['T0.2','T0.6','T0.7','M1.1','L1.1','L3.9','H2.5','H7.2','H7.5','W3.4','W3.13','Z0.1'];
+/* ── 她寫的顏色，字自己會有那個顏色 ── */
+const TINT=[['橘黃路燈','lamp'],['深邃藍港口','sea'],['黑夜','night'],['一閃一爍','flick'],['憂愁的漸層','grad'],['火柴燒起來了','fire'],['火光','fire'],['殷紫色','plum'],['暗紅色','wine'],['紫紅色的金框高跟鞋','heel'],['藍雨情挑','blue'],['彩色的光芒','iris'],['彩色光芒','iris']];
+const DARK=['bar','night','street','port','park','black','map'];
+/* ── 這句話是誰說的（照小說）。沒寫在這裡的，句子自己有寫 ── */
+const G1='穿灰衣的男人',SAY={'M1.3':['沈亮'],'M1.4':['沈亮'],'M1.6':['小女孩'],'M2.1':['門外的人'],'M2.2':['你','沈亮'],'M2.3':['沈亮'],'M2.4':['沈亮'],'M2.5':['沈亮'],'M2.6':['沈亮'],'M7.1':[G1],'M7.2':[G1],'M7.3':[G1],'M7.4':[G1],'M7.5':[G1],'M5.4':['她'],'M5.5':['她'],'M5.6':['她'],'M6.2':['施微'],'M6.7':['施微'],
+'L1.2':['莫曰'],'L1.3':['莫曰'],'L1.4':['莫云'],'L1.5':['你','小女孩'],'L2.2':['莫曰'],'L2.3':['莫曰'],'L2.6':['莫曰'],'L2.7':['莫曰'],'L3.2':['他'],'L3.3':['他'],'L3.4':['他'],'L3.5':['他'],'L3.6':['他','他','他'],'L4.1':['他'],'L4.2':['他'],'L4.3':['他'],'L4.4':['他'],'L5.3':['背後的人'],'L5.5':['他'],'L5.6':['他'],'L5.7':['他'],
+'H2.2':['晨'],'H2.3':['施微'],'H2.4':['晨'],'H2.6':['施微'],'H2.7':['施微','你'],'H2.8':['施微'],'H2.9':['你'],'H2.10':['施微'],'H2.11':['施微'],
+'H3.4':['她'],'H3.5':['她'],'H3.6':['沈蘊'],'H4.1':['沈蘊'],'H4.2':['沈蘊'],'H4.4':['沈蘊'],'H5.1':['沈蘊'],'H5.2':['沈蘊'],'H5.3':['沈蘊'],'H5.4':['沈蘊'],'H5.6':['你'],
+'H6.2':['沈蘊'],'H6.4':['沈蘊'],'H6.5':['沈蘊'],'H6.6':['沈蘊'],'H6.7':['沈蘊'],'H6.8':['沈蘊'],'H6.9':['沈蘊'],'H6.10':['沈蘊'],'H7.2':['酒保'],'H7.3':['酒保'],'H7.5':['酒保','酒保'],'H7.6':['酒保'],
+'H8.1':['沈蘊'],'H8.2':['沈蘊'],'H8.4':['沈蘊'],'H8.5':['沈蘊'],'H8.6':['沈蘊'],'H8.7':['沈蘊'],'H8.9':['沈蘊'],'H9.3':['沈蘊'],'H9.4':['沈蘊'],'H9.5':['沈蘊'],'H9.6':['沈蘊'],
+'W1.1':['男孩'],'W1.4':['你','姊姊'],'W2.1':['莫曰'],'W2.2':['莫曰'],'W2.4':['莫曰','莫曰'],'W2.6':['沈亮'],'W3.2':['未婚夫'],'W3.3':['阿灰'],'W3.6':['阿灰'],'W3.7':['阿灰'],'W3.8':['阿灰'],'W3.9':['阿灰'],'W3.10':['阿灰'],'W3.11':['阿灰'],'W5.3':['撐黑傘的人'],'W5.4':['撐黑傘的人'],'W5.6':['撐黑傘的人'],'W5.7':['撐黑傘的人'],'W6.2':['莫曰'],'W6.5':['莫曰'],'W7.2':['奶奶'],'W7.9':['奶奶']};
+const SAYPRE={'「你記得的，我知道你記得的，回答我。」':'沈亮','「五年半。」':'你','「你都要走了，重要嗎？」':G1,'「我想我沒有這個煩惱。」':'你','「我也會告訴妳的。」':'你','「妳該上去了。」':'你','「想喝杯咖啡威士忌嗎？」':'你','「妳是說我還是巧克力？」':'他','「現在不會了。」':'沈蘊'};
+/* ── 原句裡，指到玩家的字（上面加小小的「你」，原句不動）── */
+const ME={M:['{他}無意識的','{曰}的嘴唇反覆','{曰}想凝視','{曰}轉身','{曰}沒有思索','{他}就這樣忘了','{他}撐著黑傘','{曰}往前走了','{莫曰}拋出了','靠近了{莫曰}的臉','靠在{他}的肩膀','{曰}的額頭','但{他}知道他必須','但現在{他}只想'],
+L:['{亮}在那一瞬間','凝視著{亮}','吻了{亮}','{沈蘊}不知道','{蘊}先是','{亮}皺起','{蘊}關上門後','{蘊}到了深','灰看{蘊}笑著','{蘊}輕輕想推開','{沈亮}站起來','抱住了{沈亮}','{蘊}從很冷','{蘊}想不如','{蘊}站著'],
+H:['{越深}在多次','{灰}向酒保','{灰}從容地','「還不夠」，{灰}一陣','盯著{灰}幾秒','使得{灰}持續','回應著{灰}','但{灰}還是先轉頭','{灰}想一把','{灰}什麼也看不到','{灰}慢慢地喝','{他}看著，他無法','{他}一眼就看見','{灰}側過臉','{灰}沒有閃躲','{灰}看著蘊','{灰}看見蘊','{灰}不感到意外','{阿灰}停止笑意','{灰}再也不想','{深}才慢慢','{深}笑了'],
+W:['{她}在上面寫著','{她}坐在一個','{施微}看到醫生','遞給{微}','{她}感到自己的口袋','{微}嚇了一跳','{微}揮舞','給{妳}看見的','{她}看到鏡子','讓{她}想起','而且{她}摸到了','{她}只聽到','{她}卻聽到','{微}趕緊舉起','{她}回過頭','{她}拿著鑽戒','把{施微}的手','與{微}的額頭','{微}撿起時','{她}是被遺棄','{她}摸到一片','{她}必須','{施微}從來','{施微}的淚珠']};
+const SEAL={M:'曰',L:'沈',H:'灰',W:'微'};
+/* ───── 走路的規則 ───── */
+const $=i=>document.getElementById(i),KEY='whisky-cards-1',hist=[],B=document.body;
+const fresh=()=>({v:'card',deck:'T',i:0,k:'',who:'',path:[],seen:{},l:0,y:0,h:0,d:0,pre:[],shuf:{},done:{},names:{},e:'',j:0,start:'',pick:{},ends:{},clr:0,ver:5});
+let s=fresh(),notes=[],draft='',tag='',only=null,fin=null,fast=false,live=[],loop=0,busy=false;
+const load=o=>{if(o?.s?.v&&o.s.ver===5&&(o.s.v!=='card'||D[o.s.deck]))s={...fresh(),...o.s};if(Array.isArray(o?.notes))notes=o.notes;draft=o?.draft||'';fast=!!o?.fast};
+const dump=()=>({s,notes,draft,fast});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(dump()))}catch{}};
+const later=(f,ms)=>live.push(setTimeout(f,ms));
+const pname=(w,n)=>w==='H'?HP[n].replace('/',''):n===7?SEVEN[w]:PIECE[n];
+const color=n=>s.who==='H'?(n===1?'old':n===9?'shop':n===8?'white':'bar'):({1:'park',2:'door',3:'bar',4:'white',5:'shop',6:'port'}[n]||{M:'lobby',W:'empty'}[s.who]);
+const raw=()=>{const x=D[s.deck][s.i];return x&&(x.x||x)};
+const okCard=()=>{const x=D[s.deck][s.i];return !x||!x.w||x.w(s)};
+const nameOf=w=>w==='L'?(s.l>s.y?'沈亮':s.y>s.l?'沈蘊':''):w==='H'?(s.h>s.d?'阿灰':s.d>s.h?'越深':''):PN[w];
+const no=()=>{const w={T:0,M:1,L:2,H:3,W:4,E:5,Z:6}[s.deck[0]];return `${w}${s.deck[1]||0}${s.i+1}`};
+const cid=()=>`${s.deck[0]}${s.deck[1]||0}.${s.i+1}`;
+const kid=()=>s.who==='W'&&s.v==='card'&&(/^W[027]$/.test(s.deck)||s.deck==='W1'&&s.i!==6&&s.i!==7);
+const lit=()=>ORDER[s.who].filter(n=>!s.seen[s.who+n]);
+const nextPiece=()=>s.path.find(n=>!s.seen[s.who+n]);
+/* ── 選擇決定結局：每個選項都通往一個地方（to）。走完時，看玩家在「有得選的時候」最常走向哪裡 ── */
+const TOT={};for(const d in D)if(ORDER[d[0]]&&d[1]!=='0')D[d].forEach(x=>{const to=new Set((x.x||x)[2].map(o=>o.to).filter(Boolean)),t=TOT[d[0]]??={};for(const e of to)t[e]=(t[e]||0)+1});
+function fate(w=s.who){const n={};let last='';for(const p of Object.values(s.pick))if(p.w===w&&p.to){n[p.to]=(n[p.to]||0)+1;last=p.to}
+ const r=e=>(n[e]||0)/TOT[w][e],es=Object.keys(END[w]),top=Math.max(...es.map(r)),tie=es.filter(e=>top-r(e)<1e-9);return !last?'':tie.includes(s.start)?s.start:tie.includes(last)?last:tie[0]}
+function setPath(first){const o=ORDER[s.who],last=s.who==='W'?[7]:[],r=o.filter(n=>!last.includes(n)),i=Math.max(0,r.indexOf(first));s.path=[...r.slice(i),...r.slice(0,i),...last]}
+function enter(d){s.v='card';s.deck=d;s.i=0;s.pre=[];while(!okCard())s.i++}
+function step(){
+ s.i++;while(s.i<D[s.deck].length&&!okCard())s.i++;
+ if(s.i<D[s.deck].length)return;
+ s.pre=[];const d=s.deck;
+ if(d==='Z')s=fresh();
+ else if(d[1]==='0')s.v='map';
+ else if(WRAP[d])s.v='wrap'}
+function act(a){
+ if(busy)return;
+ if(s.v==='card'&&cid()==='T0.1'&&!B.classList.contains('out')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){busy=true;B.classList.add('out');aim(2.4);setTimeout(()=>{busy=false;go(a)},600)}else go(a)}
+function go(a){
+ hist.push(JSON.stringify(s));if(hist.length>300)hist.shift();
+ const o=typeof a==='string'?{l:a}:a;
+ if(s.v==='card'&&cid()==='W2.2')s.clr=1;
+ s.pre=o.r?o.r.map(x=>({...x})):[];
+ if(o.k)s.k+=o.k;
+ if(o.to||o.n){delete s.pick[cid()];s.pick[cid()]={w:s.who,to:o.to,n:o.n,l:o.l,at:+s.deck[1]};for(const k of 'lyhd')s[k]=Object.values(s.pick).filter(p=>p.n===k).length}
+ if(o.b){const n={};for(const w of s.k)n[w]=(n[w]||0)+1;const top=Math.max(...Object.values(n)),tie=Object.keys(n).filter(w=>n[w]===top);s.who=tie.length>1?s.k.at(-1):tie[0];
+  if(s.who!=='L')s.l=s.y=0;s.start=o.b;setPath(START[s.who][o.b]);const p=s.path;enter(s.who+'0');s.path=p}
+ else if(o.go!=null)s.i=o.go-1;
+ else if(o.fn)o.fn();
+ else step();
+ draw()}
+/* ───── 畫面 ───── */
+const el=(t,cl,x)=>{const e=document.createElement(t);if(cl)e.className=cl;if(x!=null)e.textContent=x;return e};
+const you=(e,t)=>{if(/^「/.test(t)&&t!=='「他」是誰？'&&!/^T/.test(s.deck))e.prepend(el('small','by me','你說'));return e};
+const btn=(t,cl)=>{const b=el('button',cl);b.type='button';b.append(you(el('span','',t),t));return b};
+/* 手指在上一張按下、翻頁後才放開：那一下不算 */
+let gen=0,dg=0;addEventListener('pointerdown',()=>{dg=gen},true);addEventListener('click',e=>{if(e.detail&&dg!==gen){e.stopImmediatePropagation();e.preventDefault()}},true);
+/* ───── 圖 ───── */
+const LQ={park:'UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoUAB4APu1gq1AppSOisBgIATAdiWIArAAQ4deU60C9isYcmxU8sfx7AAD+6MPRot/PQ8bjpV4oN9UY5dFIXPnPM7Funx7T72GdRjzo3E71UOVMRAwR9PXUfOWW4wr0arwAAA==',sky:'UklGRmgAAABXRUJQVlA4IFwAAADQBACdASoUAB4APuFeqE2opSQiMAwBEBwJaQDG9BuQPuuwJaNiJHiqG5YzqukMAAD5u63F1x8wtwRUc7dPRweMXrvW7Ssjk+1+192bFYDb73ohuW0trT+GZAAAAA==',lobby:'UklGRngAAABXRUJQVlA4IGwAAABQBQCdASoUAB4APu1gqk2ppaQiMBgMATAdiWcAw3ARUooCfVrD4V015hjFh+tRE5zxV2AA/qmv6gSrFCxomKhLvA9GGxqkMJgD79VPJvzwBQaDM752t9iuRCA2Lr5oYFq5d6jJFCSELGnHuAA=',fount:'UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoUAB4APu1ur1IppiQiqAgBMB2JQBfJACxjWOopkTfywmepQAD+4zkNQbeXQKj8B2JQAqqlqMaVHQwQfVaUOgFoqhIwvv5VItr0RcwMyL8GgWQMEM268DzWOjHatjilbt4HMgpVKBo+g80WUzUEOCaUNzz651lfpXxK1XkfRcEKmHc8YGccSyAAAAA=',road:'UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoUAB4APu1gp02ppaOiMAgBMB2JYwC7AC0H4BtCZwjRU+IGAAD+7ts/RsPLK6hKpdu8T/zo7R2K4jxW9SrzC+QSJoD5fo1VT6SLzI7JyXdgn8lc4aXwXhSvp76gAAAA',door:'UklGRmgAAABXRUJQVlA4IFwAAACQBACdASoUAB4APu1mqk2ppaQiMAgBMB2JQBYdhDvd7Lfelr6+fprwb2UKCAAA/u6Csr2v1hDbg/+k1gwDoRCaVgVdNPgOMs1DsnNx6h9CfZBFNhyMDlaVY8AAAA==',ward:'UklGRnoAAABXRUJQVlA4IG4AAADwBACdASoUAB4APu1eqU4ppKOiMBgMATAdiWUAsOwN0WkN5MBAg7Kvrn/ieQPkmzAA/r95dqy4iRmUHTX6EQYgsScZt73P9HHXNxFqJ4+YwVpiog7RjGWTIIfsX8MyPlw4C2PiIZ7GHzoIhPRwAA==',hole:'UklGRowAAABXRUJQVlA4IIAAAADwBACdASoUAB4APu1orlCppaQiqAqpMB2JYwC+SA+33Lsakj9PU5GT908QEzb5hAAA9DMTQfCOBejWo7EYF62mz2/CpN/nD0Os0zn83TsCKeTf4MmSkFtALdKfohreJUlz//gDPtyWDifkmvf10VmFLt97pees8224qMBdQUgAAA==',ride:'UklGRoIAAABXRUJQVlA4IHYAAADQBACdASoUAB4APu1kp04ppaOiMAgBMB2JQBUk3RBpYadHfgMLWX0w/xMNR8NkoAD+6ozkDcy1HcjW4HBhCkONup0uXeDKSnaQMIYf6gpGbIX1E0Y7BIzewKDkj5S70lg9hNJEc5S97OwsAJdyLtCCVGjtAAAA',port:'UklGRpoAAABXRUJQVlA4II4AAAAwBQCdASoUAB4APu1kqk2ppaQiMAgBMB2JZgCdMtPxpn/AeOfJdSER0Z+KpRm//SUhgAD+6TwXiwEgTQi0Iny4d1+xQfpi3F42KrpqEopBIDCXkl8Ilh30Qpjf5FGzxB772/fFldYEYj7vdAckmRWRjrrDPwuRte3RB+5WWDOwOJOTOF4+SOJEIlYzxcAA',city:'UklGRn4AAABXRUJQVlA4IHIAAADQBACdASoUAB4APu1iqE2ppaOiMAgBMB2JaQDPoCILm3DDECTWDkIpb58ckFPIgAD+3OG9fzEKPESsjC8W3FwbCYSkQJVjGT+f7hocVFAxka/wYogiciAjW2rQSquCkc8qA6JRV+Z8TzGJOXjCYfPiAAA=',slip:'UklGRpYAAABXRUJQVlA4IIoAAACwBACdASoUAB4APu1qq1EppaOiqAqpMB2JS7AKAJcsEhCxEfE9NkTuZlUnoNcAAP6D/IG2WQh5YwaYTrky7+HuBppkNgEeG9vLc5AQ57xXwRvCt3tigO4NQFqoVfbEvJS8HcYAwcvjKFp9QvkNlOc77tl6Dh+ISa5O0VT+zP+j0HJnluOgxZRQAAA=',heel:'UklGRpgAAABXRUJQVlA4IIwAAAAQBQCdASoUAB4APu1sq08ppqOiMBgIATAdiWIAgnADOBSSy7zFHQpi3EtqzMLxS6WAAP7o1VJFMXyw9eXFi7TFG83KogSf/OxWJ9VP9VSMvYCVVTQgjYoEzAbai7GyvJSYfoJI76DaySsrc3ozh7aW4OB5/Q/VextZgz2MNr6aLg4Rc9Xfbk2xcQAAAA==',shop:'UklGRqYAAABXRUJQVlA4IJoAAABQBQCdASoUAB4APu1oqk+ppaOiMBgIATAdiWIAnTKABSDrldknAPdBkJ7oP4NtUtQvYgAA/uvYvdPYKDvhVbiruHxunpVig5la6heIrgvtLaT73e52gm4FS1xINxNw7tBGua5J0v1N9mI73RSsaQ1T5kc2puqupMtoaSIzjwU7Pd1X6Ob9afpfzNw7rdopnU6pRV9mh0MwYAAA',under:'UklGRpAAAABXRUJQVlA4IIQAAADwAwCdASoUAB4APu1qr1AppaSiqAqpMB2JQBb3ATYrW+LWlsA4cXUoAOIoxSCqaC+SdFhLrKQD881e5Aku0WYdoE8H1wOA/76n9cLZYE1PDbhh/TFhPZpjRxdumE+rfyiwhdNdCqcorz4doVkMqGjeC3SvuVH+m4a/g+mWq3S6RCgAAAA=',walk:'UklGRqYAAABXRUJQVlA4IJoAAABQBQCdASoUAB4APu1sq1EppaOiqAqpMB2JQBYdgaG8CAcP1IL2xca0vAyDwBWO5aUz8wAA/qeyxm41jiCcpPwZO/e/y8VqMB1aS1Wk0eU64uZ+3cf1ndBlYsaBdWdANUz4cRIQ27jVvjwmpSRDMC84K0ZhqhugS5x7tUaloh3JBlpDmn2jDzWyT8QP/z00MDgYwwdlayjZh/AA',corner:'UklGRnAAAABXRUJQVlA4IGQAAACQBACdASoUAB4APu1wsFIppiSiqAgBMB2JS/7IwAE2Bh00W8FiimCwgM0UqmAA/u6t3MA8ymtP0wC5YxrSaPAeGtPKSpY+Ac44CFxOeOVLsvyIZRvWgLCPP9nkpIe0ELiQkgAA',glass:'UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoUAB4APu1orlCppaQiqAqpMB2JYmM+S14ZIRWSzd1pQfUQAP7uHrQk8htq6IgT4QLwjKlVGMj9NlGUyuG4PKPOzKgLxwTYw+bnpIINOI0uYXN/dAjzUwPEeThXFEffx6tlj5CKyBhthZKb3idVLnXxxHL/bY6eqeAAAA==',her:'UklGRm4AAABXRUJQVlA4IGIAAAAQBQCdASoUAB4APulmqU2pJiQiMBgMASAdCWMAtsgQ76eZNnm1pecIwPLX5DT2f1BgAP7r3mVxUg+6kdy8F8VUUWBjQlQ2a4MUy87HPQgtpSgnoZOE88RWmaCYgpbr2r6AAA==',late:'UklGRooAAABXRUJQVlA4IH4AAABQBACdASoUAB4APu1kqlAppSOisBgIATAdiWMAvzg0b7bDwFVAHV7TSHtgAP7ug6C/yoBYHXGp30lSlVpIibUze7AGVetEf/lqoxF9FC5SASwgX18Ht8Kr3Sd8TVHaDQRgq3ZtV2ZjXwxUSKBz3jwYUcx7hnwmtgAUYAKOAAA=',candy:'UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoUABQAPu1qqlEppaOiqAqpMB2JZQCw7A33zXO9F4TyVK0EfPVz1/AA/odZS6tNJQh4MC64oBYd04bXxXWaXA5/XODNS09NIns2FV2vMaU5jpX1b6NN/pUjcvbIAmq3yS3IjUth2rehhdLY3oIAI9PwCO8hi9oBiJH3LLAUXY1LquJruTspmdwexepliFggyDgAAA==',pair:'UklGRqIAAABXRUJQVlA4IJYAAABwBACdASoUABQAPu1srlIppaQiqAgBMB2JagCsMt8Bs6vC7c/+q22o6IPGsAD+wD8m50kzrI/026T/PHq9hJnoTRGhIkg+KW5TR5NbdjLCSBkU9oHi9Lnc/XpzNCPT1QgFbyfTaRvxx+aKoK5P0RsiprNl6VPN6//YoHJZ2stD0Z4mvngJ98Ap6cDSu/lvDT8JDGKugAA=',wrap:'UklGRpwAAABXRUJQVlA4IJAAAABQBQCdASoUABQAPu1urlKppiQiqAgBMB2JQBgD0AAvUPdmQnWfpeyK00aX1Z7L8GeHmgAA/t2urQ/73pBPauCl8msdGiLKyCcQld2/gUgtLVL45gHdHytWL0kvkXwHceBa9yJKkulA2tC3kZQEoTv+0HB0PrHadi8CF3NFsiTBSoYnNwdVDZFIquLjZYjAAAA=',cup:'UklGRnQAAABXRUJQVlA4IGgAAABQBACdASoUABQAPu1irFAppSQisBgIATAdiWQAnTLjfgAVI5gjeRmwaBUAAP7r394He6uKc1fa0Hnn2KCDAHl9c5Y32p03S3M4ra9Ji6Pgy4IchzNpePyhvMPnoQBaUBzT8hl4+UPAAA==',fog:'UklGRnoAAABXRUJQVlA4IG4AAACQBACdASoUABQAPu1kq06ppaQiKA1RMB2JQBftYwAY9PGwLLTFh9rt2A5P2/gA+xBFcy0DXJyXoiViKABfkreux07M5ti5kK275NqminWiVzZD/LikpDK+D7Hnj7gZudoTh30DKF8zfq6+PtWIAA==',bits:'UklGRnQAAABXRUJQVlA4IGgAAACwBACdASoUABQAPu1ur1IppiQiqAgBMB2JZQDCgBDSdfRdjnyyyEkSOKSutq9AAP7s1wP6UidacuzUu9bOnOkYX5azTrTkOVp4NYoRmQMKu+HoxwuQD6NNcvIQJstJ4dHEgP5bDnagAA==',seven:'UklGRpgAAABXRUJQVlA4IIwAAABwBACdASoUABQAPu1ur1IppiQjqAgBMB2JQBfJAaTQkp7uhTLkpeRe1rQsAAD+6fc2p7zBMMxt0cSKIq0Elp2VQLDSpsOxERNgf5ct70baKQ6sjqwrj6UCkYlgVwTmeaFMsA4gKCC6Cj8d92hKDirBR63ydNj4sjTYYkG3Sx0YDgI6CtPDi+ghl1QAAA==',nine:'UklGRooAAABXRUJQVlA4IH4AAABQBACdASoUABQAPu1urlIppiQiqAgBMB2JYgCdMxgBxKBLGkWSUh0hw1PgAP7vYwwwFyMhnV3PyJeP3ViqFyp+r+Y5nULhCxS7nrPhlwakElmm78m0yrl4e2e2kgY48FDyQLHQhNaeX5EV+pfCH9lXZgndL6p55YqkqGEAAAA=',mirror:'UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoUABQAPu1oqVAppaOiqA1RMB2JZwCw7BDuJB1NiBfgAP7c3Gp5GEbVHrbHJdhPvCZDW/GaVfRiDlc5Q9LBurLS2xXg5oaXLvIBV6jPAtAaHpgAAAA=',back:'UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoUABQAPu1erE2ppKSiMBgMATAdiWcAwNwNzOXWy9zDDdeAAP7o8RkBwD9AqmdnfM8XwJ6N71z7SSfV079mP8PYR3QnLoaFjfPxB1n+mcL0jcxW9TsSZvesHDRlgAAA',knob:'UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoUABQAPu1kqE2ppaOiMAgBMB2JYwC2yCG7mGHeX2wdQ5tRQAD+691gRBn1PgsbYqXTY7hP71tEGB2mSAEZPP5jq3KxfDworKfz8ZBFwQAAAA==',handle:'UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoUABQAPu1ur1IppiQiqAgBMB2JQBOmWqiEAiCwM9Q3ybvhUAD+wUsc+yYrgfjisbD/C73Lmoi04YYdtpUdtZdNu77OBcRhPf4LQDO6aAc20njrEzMrWVCC8OZzlLT/GN8PBgAA',bird:'UklGRk4AAABXRUJQVlA4IEIAAAAQAwCdASoUABQAPu1sq1EppaOiqAqpMB2JQBadArOgeAAA/u/JsjAR03LP1X9/Pup54ER5Rx42uZCwVj6WrxsAAAA=',guitar:'UklGRnYAAABXRUJQVlA4IGoAAACQBACdASoUABQAPu1orlCppaQiqAqpMB2JQBfQKAAMq8RglAqMiHxRvSPRmoAA/tFsBT7Zlcm89bkmqwt1H1zvOtHg0Vs0KoPtZHqelaNwI9bIBWDa/P3yc6p5O5MlgjiTQ6QXtFkSAAAA',match:'UklGRmgAAABXRUJQVlA4IFwAAABwBACdASoUABQAPuVepk2pJSOiN/VYASAciWIAuzMceWgVI+7syJ+s6kqWAAD+8NGaHD7+rUOh1EtMbz2BY5/+YmecXz2lbZfyPiAV6bvf1DpGCI6YOp8IAAAAAA==',tea:'UklGRngAAABXRUJQVlA4IGwAAACQBACdASoUABQAPu1kpU4ppaMiMBgMATAdiUAWI9mANUBOotdth+fKesmOJGAA/u6Ev7sDytklnhXTx1gsk6rRBDtmtRiHaJryp5HvyH7zY25PnCkMOsAq3ltxyMdMoQF20oid1TrSJKGgAAA=',choc:'UklGRmIAAABXRUJQVlA4IFYAAAAwAwCdASoUABQAPu1krE+ppSQiMBgIATAdiWUAuwAWqFPgAP7urf7/Fu7kPXJhEKZ/vQzJxqVMkuDeVu+7JbnPVv+Uk4OYdwighpQ+v5ieUfh544AAAA==',blue:'UklGRmQAAABXRUJQVlA4IFgAAAAQBACdASoUABQAPu1orVCppaQiqAqpMB2JYwC7ABEdAEo54MdYcpNKAAD+7ofFauuRae4ydFlIRs7YJzE6w2F1QYqcJVjdNEjDTe33VVgM/VtVbY4AAAAA',cloak:'UklGRlQAAABXRUJQVlA4IEgAAADwAgCdASoUABQAPu1ur1IppiQiqAgBMB2JQBibAu4f+AD+74EtGx5Xuz6r9n1aniI6mWcOR9wFaRcoviFmhbBhjR2NoNZgAAA=',snake:'UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoUABQAPu1qrVEppaQiqAqpMB2JQBOmUAA1P876dWIl5zy5AAD+7nYvQy4Ue0Wo/3C9uPGU7PZdMGtT1u0c+NrqjFjeU/AuGBZblFP4NcdiDclb4AA=',silk:'UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoUABQAPu1irVAppSQisBgIATAdiUAVgAIeGSyCoFPW2/sSgAAA/u6O7dCziLNKVyNypaFeKpFpO3B/atJhLrwLGA/9KYtpD8z/xJvxSJhi5nH/M5vgAA==',wallet:'UklGRoQAAABXRUJQVlA4IHgAAABQBQCdASoUABQAPtFaoU2oJaMiN+gBABoJZgCdMoR8nzKFcPqlYzgYgBgbaztryNy6eAAA/vKhP2Gy18oQSqxfcGvsykhwlcK8oh2pkfjMEbwwRo4ieUpH+MRc60POFFElIeMr+C8xga5JhJy/2MAVzV2BFvVeAAA=',ice:'UklGRowAAABXRUJQVlA4IIAAAABwBACdASoUABQAPu1ur1KppiQiqAgBMB2JYwC7ABEd5gvaR8enDvb2qQD5AAD+7pxcd73ByE7gEEvNGR40rL3K7SsBvK6knfzttezR4H/TLFwJurSJj0U+5YmmcRXOS6bR6cH70fUEbe4kktUxefabjNIgg7rJckzJI1JOz4AAAA==',ring:'UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoUABQAPu1or1AppaSiqAqpMB2JQBadAeWACV4uhXbTLYAA/uv/RmNh3asjdbIOSecuJNNFjmUgqWgverkC4OszDByMaU8/cfbwAuaoip4ccjspm0NMc34AAAA=',umb:'UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUABQAPu1irFAppSQisBgIATAdiWUAAC54VIWtFQLJYoAA/uvwDrhI9a4Dwv3Uvlhr74Xi/bJ3pf7m73XtJAKW0NJV/jP1WjKJ706WoAAAAA==',alley:'UklGRqwAAABXRUJQVlA4IKAAAADwBACdASoUAB4APu1krFAppSQisBgIATAdiUAWnWXLEn0WRS9W3AAylkGC33Kt7lAA1vs47s50g0sYnhWToN262BjGzSIbW2Wol6qI/iPJNyrSWBl1wtlSJfrogeWYfbhqAxhc9XEEVXLwk1hjtffW3VSvo6g2d96HbQFwRDnHGYhE7Qr/s8GWMMqRglt/Tx9RbbWeIL4PmUNok2aTIAAA',room:'UklGRnQAAABXRUJQVlA4IGgAAACQBACdASoUAB4APuVeo02pJSMiMAwBIByJQBOmbIBp2iUxqBDJlxLTrR65RZgA/uvr8rFVtSXQuse5Zi9IdpKRsAksYA9/RC++tlphfs/JtyjajP3MmmTG2jzBHhgT1ajgaAnsLwAAAA=='};
+const SQR=new Set('candy pair wrap cup fog bits seven nine mirror back knob handle guitar bird match tea choc blue cloak snake silk wallet ice ring umb'.split(' ')),WET=new Set(['alley','shop','heel','walk','under','umb']);
+/* 圖的下半邊是什麼顏色（給字墊底用） */
+const DEEP={park:'#261928',sky:'#232628',lobby:'#282420',fount:'#032228',road:'#231418',door:'#26170e',ward:'#172428',hole:'#1a2528',ride:'#162228',port:'#242128',city:'#232826',slip:'#0b1b28',heel:'#071928',shop:'#0a1c28',under:'#132028',walk:'#081b28',corner:'#280d10',glass:'#281113',her:'#281313',late:'#281312',candy:'#1b2428',pair:'#28191c',wrap:'#202628',cup:'#280d09',fog:'#1a2528',bits:'#192228',seven:'#212528',nine:'#28110f',mirror:'#142128',back:'#172128',knob:'#28201b',handle:'#28100f',bird:'#280a0c',guitar:'#28181a',match:'#071b28',tea:'#28170c',choc:'#231915',blue:'#280f0f',cloak:'#280d12',snake:'#28100e',silk:'#280b0b',wallet:'#121f28',ice:'#0d1f28',ring:'#0c1e28',umb:'#071b28',alley:'#1b2328',room:'#281111'};
+/* 圖裡的燈：左右%、上下%、多大%、顏色 */
+const LAMP={sky:[[57,20,60,'#fff9']],park:[[65,33,44,'#ffd08a99']],lobby:[[75,17,46,'#fff3d877'],[83,45,24,'#fff3d866']],fount:[[64,24,80,'#bff5ea55'],[44,54,40,'#8ff0e055']],road:[[85,32,40,'#ffb04a88'],[20,35,26,'#ffb04a88']],hole:[[72,36,70,'#e9b8ff66'],[62,45,50,'#ffe3a366']],ward:[[68,18,80,'#dffaff55']],door:[[71,26,40,'#ffb84a77'],[70,45,36,'#ffb84a66']],ride:[[88,17,18,'#fff0b0'],[67,21,18,'#fff0b0'],[54,25,16,'#fff0b0'],[39,30,16,'#fff0b0'],[32,35,14,'#fff0b0']],port:[[41,21,60,'#ff9a2a88'],[72,40,34,'#ff9a2a77'],[40,49.5,26,'#ffc46baa']],city:[[36,42,60,'#eefcff44']],shop:[[44,40,90,'#fff1c044'],[88,37,30,'#ffe3a388']],heel:[[65,20,34,'#ffe3a388'],[39,33,26,'#ffe3a377'],[75,41,50,'#fff1c044']],walk:[[51,22,32,'#ffe3a388'],[46,33,22,'#ffe3a377'],[78,38,30,'#fff1c055']],under:[[3,8,46,'#fff1c088']],alley:[[18,26,40,'#ffe3a388'],[63,53,44,'#fff1c055']],corner:[[92,40,40,'#ffb04a88'],[30,43,24,'#ffb04a77'],[40,8,40,'#ffc46b66']],glass:[[22,31,30,'#ffb04a88'],[95,25,34,'#ffb04a88'],[47,52,20,'#ffb04a88'],[71,20,30,'#ffc46b66']],late:[[39,28,34,'#ffb04a88'],[66,8,40,'#ffc46b66'],[80,30,24,'#e6ecff55']],room:[[67,48,46,'#ffb04a88'],[95,10,40,'#ffc46b55']],cup:[[49,44,54,'#ff8a2a77']],match:[[66,27,50,'#ff9a3a88']],tea:[[45,34,50,'#ffc46b44']],blue:[[59,28,40,'#5cc8ff66']],bird:[[60,48,60,'#ff7a3a55']],silk:[[36,52,60,'#ffb04a55']],ring:[[65,53,22,'#ffffffaa']],ice:[[62,41,26,'#ffffffaa'],[50,45,80,'#9adcff33']],mirror:[[37,30,60,'#d9c8ff55']],back:[[68,33,60,'#d9c8ff44']],handle:[[12,40,50,'#ffb04a66']],knob:[[78,45,40,'#ffc46b88']],fog:[[43,34,40,'#ffe3a366'],[88,38,30,'#ffe3a366']],candy:[[36,64,40,'#ffffff44']],pair:[[50,52,70,'#ffc46b44']],seven:[],nine:[]};
+/* 每一張卡配哪張圖：名字 左右% 上下% 靠多近 旗子（-＝不放圖，照原本的樣子） */
+const VIEW={
+T:'sky|shop|alley|fog 50 50 1 mist|wrap|shop 37 57 2.3|shop 37 57 1.5',
+M0:'shop 37 57 1.8|sky|mirror 50 50 1 seal',L0:'fog|sky|mirror 50 50 1 seal',H0:'fog|sky|mirror 50 50 1 seal',W0:'fog|sky|mirror 50 50 1 seal',
+M1:'park|park 72 60 1.6|park 55 36 1.4|candy|guitar|park 72 58 1.3 dream|park 55 36 1.5 dream',
+M2:'door 50 50 1 slit|door 62 45 1.3|door 74 40 1.6|tea|door 74 40 1.6|door|-',
+M7:'lobby 12 66 1.6|lobby 40 58 1.4|lobby 55 60 1.5|lobby 75 22 1.6|lobby',
+M5:'shop 37 57 2|umb|slip|alley|alley 50 50 1.2|under|alley 25 50 1.2 walk|under 66 36 1.45',
+M6:'port 50 50 1 dim|port 50 50 1.1 dim|port 60 40 1.2 dim|match 50 50 1 off|port|port 45 47 1.5|port 42 44 2|-|wallet|port 60 36 1.3 dim',
+L1:'park 72 60 1.6|park|park 55 36 1.4|candy|ward 20 62 1.5|-',
+L2:'door|door 74 40 1.4|door 62 45 1.3|tea|tea|door 74 40 1.6|door|-',
+L3:'-|corner|her|glass|snake|silk|candy|choc|cup',
+L4:'cup|glass|glass 66 52 1.8|her|late 60 40 1.3|late|late 75 55 1.4|-',
+L5:'shop|shop 74 57 2|shop 9 56 3.1|choc|choc|cup|pair',
+H1:'fount|fount 40 54 1.5|fount 75 22 1.5|fount 25 30 1.3|fount 50 55 1.2|lobby',
+H2:'room|room 60 46 1.4|room|room 68 48 1.6|blue|road|road 30 40 1.3|road|fount|fount 75 22 1.5|road 50 40 1.2|handle 50 50 1 slit',
+H3:'corner|corner 56 44 1.8|her|cup|her 58 30 1.3|glass',
+H4:'bird|glass|bird|road 82 48 1.7|road 82 46 2.2',
+H5:'snake|glass|snake|glass 66 52 1.8|her|her|her 60 30 1.4|road 82 46 2',
+H6:'silk|silk|her 58 30 1.3|her|candy|road|road 50 60 1.2|road 60 60 1.4|road 82 48 1.8|road 82 46 2.3',
+H7:'room|room 60 46 1.4|room 36 56 1.6|room 36 56 1.8|silk|bird',
+H8:'corner|glass|her|glass 66 52 1.8|corner 60 44 1.6|her 58 30 1.3|glass|late|late 75 55 1.4|-',
+H9:'shop 74 57 1.9|shop 9 56 3.1|choc|choc|shop 74 57 2.4|cup|pair',
+W1:'ride|ward|ward 20 62 1.5|wrap|back|heel|heel 40 70 1.2 steps|walk|ride',
+W2:'park 72 58 1.3 dream|mirror|alley|alley 60 52 1.4|alley 60 60 1.2 dream|door|door 74 40 1.6',
+W3:'room|room|room 60 46 1.4|room|road|road 30 40 1.3|road|fount|road 50 40 1.2|road 30 40 1.5|blue|glass|room 45 34 1.5|room 45 34 2.1|room 45 34 1.6',
+W4:'handle 50 50 1 slit|late|late 75 55 1.4|-|-',
+W5:'heel 40 70 1.2 steps|heel|alley|umb|alley 60 52 1.4|under|fog',
+W6:'port 50 50 1 dim|port 50 50 1.1 dim|port 60 40 1.2 dim|match 50 50 1 off|port|port 45 47 1.5|port 42 44 2|-|wallet|port 60 36 1.3 dim',
+W7:'city|city 40 48 1.5|hole|back|-|-|-|city 40 45 1.2 color|fount',
+Z:'back|sky'};
+const ENDV={Ma:'park 72 60 1.3',Mb:'lobby',Mc:'port',La:'park',Lb:'cup',Lc:'cup',Ha:'fount',Hb:'glass',Hc:'shop 74 57 1.9',Wa:'ride',Wb:'blue',Wc:'port',Wd:'city'},HOME={park:'park',door:'door',bar:'room',shop:'shop',port:'port',lobby:'lobby',empty:'city',old:'fount'};
+/* 拿得起來的東西、做完以後畫面變成什麼 */
+const PROP={'M0.1':'choc','M7.3':'choc','H6.7':'choc','M2.1':'knob','H2.12':'hand','W4.1':'hand','M6.4':'stick','M5.5':'umb','L1.5':'candy','W1.3':'candy','H3.1':'cup','H6.4':'candy','H5.6':'cloak','W1.9':'mir','W3.15':'box','W5.7':'box'},AFTER={'M0.2':'bits','L0.2':'bits','H0.2':'bits','W0.2':'bits','W2.5':'bits','M5.5':'under','M2.3':'tea','W5.7':'ice','W3.15':'ring','H5.6':'cloak','H2.12':'room','W4.1':'late','H6.4':'candy','L1.5':'candy','W1.9':'mirror'},FACE={a:'candy',b:'cup',c:'choc',d:'mir'},POUR={tea:['tea',''],am:['cup','sip'],blue:['blue','sip']};
+const still=matchMedia('(prefers-reduced-motion:reduce)'),wide=matchMedia('(min-aspect-ratio:1/1) and (min-width:600px)'),ST=$('stage');
+const seeV=()=>s.v==='card'?(VIEW[s.deck]||'').split('|')[s.i]||'-':s.v==='wrap'?HOME[color(+s.deck[1])]||'-':s.v==='end'&&s.j?ENDV[s.who+s.e]:'-';
+let now=null; /* 現在台上的圖 */
+const face=k=>{const m=new Image();m.alt='';m.draggable=false;m.className='face';m.src=`img/c-${k}.webp`;return m};
+function aim(more=0){if(!now)return;const{x,y,z}=now,Z=z+more,T=wide.matches?.5:now.sq?.5:.38,at=(p,t)=>Math.min(0,Math.max(1-Z,t-p/100*Z))*100;now.cam.style.transform=`translate(${at(x,.5)}%,${at(y,T)}%) scale(${Z})`}
+function show(v){
+ const[k,x=50,y=50,z=1,fl='']=v.split(' ');B.classList.toggle('pic',k!=='-');B.classList.toggle('sq',SQR.has(k));B.dataset.v=k==='-'?'':k;ST.style.setProperty('--deep',DEEP[k]||'#111');ST.style.setProperty('--lit',0);
+ if(k==='-'){now?.el.remove();now=null;ST.textContent='';return}
+ if(now?.k!==k||now.fl==='mist'||fl==='mist'||fl==='off'||now.fl==='off'||fl==='seal'){
+  if(!$('torch'))ST.innerHTML='<div class="shade"></div><div id="torch"></div>';
+  for(const o of ST.querySelectorAll('.pv')){o.classList.add('bye');setTimeout(()=>o.remove(),still.matches?0:900)}
+  const e=el('div','pv'+(SQR.has(k)?' sqr':k==='under'?' low1':'')),so=el('i','soft'),fr=el('div','frame'),dr=el('div','drift'),cam=el('div','cam'),lo=el('i','low');
+  so.style.backgroundImage=lo.style.backgroundImage=`url(data:image/webp;base64,${LQ[k]})`;cam.append(lo);
+  const pic=(n,c)=>{const m=new Image();m.alt='';m.decoding='async';if(c)m.className=c;m.onload=()=>m.classList.add('ok');m.onerror=()=>m.remove();m.src=`img/${n}.webp`;cam.append(m)};
+  pic(k);if(k==='match')pic('match0','unlit');
+  for(const[a,b,w,c]of LAMP[k]||[]){const l=el('b','lamp');l.style.cssText=`left:${a}%;top:${b}%;width:${w}%;--c:${c}`;cam.append(l)}
+  if(k==='port')cam.append(el('div','dimmer'));
+  if(fl==='seal')cam.append(el('b','seal inmir',SEAL[s.who]));
+  dr.append(cam);fr.append(dr);
+  if(!SQR.has(k))['#ffd9a0','#ff9ecb','#9fe6d8'].forEach((c,i)=>{const m=el('i','mote');m.style.cssText=`left:${[16,82,58][i]}%;top:${[30,46,16][i]}%;--c:${c};animation-delay:${-i*3}s`;fr.append(m)});
+  if(WET.has(k))fr.append(el('i','rain'));
+  e.append(so,fr);ST.prepend(e);now={k,el:e,cam,fr,sq:SQR.has(k)};
+  if(fl==='mist')fogUp(fr)}
+ for(const c of[...now.el.classList])if(c.startsWith('f-'))now.el.classList.remove(c);if(fl)now.el.classList.add('f-'+fl);
+ Object.assign(now,{x:+x,y:+y,z:+z,fl});aim();fetchNext()}
+/* 整面窗起霧，手摸過的地方會變清楚 */
+function fogUp(fr){const c=el('canvas','mist');fr.append(c);const w=c.width=Math.max(1,fr.clientWidth),h=c.height=Math.max(1,fr.clientHeight),x=c.getContext('2d');x.fillStyle='#c4d6df9c';x.fillRect(0,0,w,h);x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=Math.max(38,w*.1);x.filter='blur(5px)';let p=null;
+ now.wipe=e=>{const r=c.getBoundingClientRect(),a=[e.clientX-r.x,e.clientY-r.y];if(p){x.beginPath();x.moveTo(...p);x.lineTo(...a);x.stroke()}p=a};now.lift=()=>p=null}
+/* 先把下一張的圖拿來放好，翻頁才不會等 */
+const got=new Set();
+function fetchNext(){if(s.v!=='card')return;const n=(VIEW[s.deck]||'').split('|').slice(s.i+1,s.i+3).map(v=>v.split(' ')[0]).filter(k=>k&&k!=='-'),c=PROP[`${s.deck[0]}${s.deck[1]||0}.${s.i+2}`],A=AFTER[cid()];for(const f of[...n,A,c&&'c-'+c])if(f&&!got.has(f)){got.add(f);new Image().src=`img/${f}.webp`}}
+const bump=c=>{ST.classList.remove(c);void ST.offsetWidth;ST.classList.add(c)};
+addEventListener('resize',()=>aim());
+addEventListener('pointermove',e=>{const x=e.clientX/innerWidth*2-1,y=e.clientY/innerHeight*2-1;ST.style.setProperty('--px',x.toFixed(3));ST.style.setProperty('--py',y.toFixed(3));ST.style.setProperty('--tx',e.clientX+'px');ST.style.setProperty('--ty',e.clientY+'px');ST.classList.add('lightup');if(now?.wipe)now.wipe(e)});
+for(const n of['pointerup','pointercancel','pointerleave'])addEventListener(n,e=>{if(e.pointerType!=='mouse')ST.classList.remove('lightup');if(e.pointerType!=='mouse')now?.lift?.()});
+/* 你是誰：從揭曉那一刻起，每一張卡的最上面都掛著同一個人 */
+const myName=()=>{const n=nameOf(s.who),x=el('strong');if(n)x.append(n);else if(s.who==='L'){x.append('沈',el('i','','亮蘊'))}else x.append('一身灰的他');return x};
+const known=()=>s.who&&s.v!=='flip'&&!(s.v==='card'&&(s.deck[0]==='T'||s.deck[0]==='Z'||s.deck[1]==='0'));
+function whoBar(){const w=$('who');w.textContent='';w.hidden=!known();if(w.hidden)return;w.append(el('b','seal',SEAL[s.who]),'你是',myName());
+ if(s.v==='card'&&/^W[1-7]$/.test(s.deck)){const m=el('small','','鏡子裡：');m.append(s.clr?(kid()?'小小的':'長大了'):el('i','','起霧了'));w.append(m)}}
+function reveal(sh){const n=el('p','q big');n.append(myName());sh.append(el('p','c','你撿起最大的那一片。鏡子裡的人，就是你。'),n);
+ if(nameOf(s.who)&&'LH'.includes(s.who))sh.append(el('p','c','名字，會跟著你的選擇變。'));
+ if(!nameOf(s.who))sh.append(el('p','c',s.who==='L'?'你姓沈。名字還起著霧，要一路走，才看得清楚。':'你總是一身灰。名字還起著霧，要一路走，才看得清楚。'));
+ sh.append(el('p','c','從現在開始，不管走到哪一片，你都是同一個人。'))}
+const talk=x=>/^「[^」]*」?$/.test(x);
+function ink(p,t){let at=-1,me='';for(const m of ME[s.who]||[]){const k=t.indexOf(m.replace(/[{}]/g,''));if(k>=0){at=k+m.indexOf('{');me=m.slice(m.indexOf('{')+1,m.indexOf('}'));break}}
+ for(let i=0;i<t.length;){if(i===at){const r=el('ruby','',me);r.append(el('rt','','你'));p.append(r);i+=me.length;continue}const h=TINT.find(([w])=>t.startsWith(w,i));if(h){p.append(el('b','t-'+h[1],h[0]));i+=h[0].length}else{const l=p.lastChild;l?.nodeType===3?l.data+=t[i]:p.append(t[i]);i++}}return p}
+function paint(k,fx){B.dataset.p=k;B.className=[DARK.includes(k)?'dark':'',fx?'g-'+fx:'',fx==='fire'?'lit':'',s.v==='card'&&/^[MLHW]0$/.test(s.deck)&&s.i===2?'rev':'',s.v==='wrap'?'bare':'',kid()?'kid':'',known()?'named':''].join(' ').trim();
+ const old=$('bg'),b=old.cloneNode(false);b.innerHTML=BG[k]||'';old.replaceWith(b);show(seeV());if(fx==='shat')bump('shook')}
+function lines(box,arr,pre){let k=0,open=null;const shut=()=>{open?.append('」');open=null}; /* 只摘一半的對話，補上收尾的括號 */
+ for(const x of arr){if(x.w&&!x.w(s))continue;if(!x.q||x.q[0]==='「')shut();if(x.rev){reveal(box);continue}
+ if(x.two){const g=el('div','two');for(const w of ['L','H']){const n=w===s.who?nameOf(w):s.names[w];g.append(el('div','paper',n||(w==='L'?'沈＿':'還起霧')))}box.append(g);continue}
+ if(!x.q){box.append(el('p','c',x.c));continue}
+ const p=el('p','q'),by=talk(x.q)&&(pre?SAYPRE[x.q]:(SAY[cid()]||[])[k++]);if(by)p.append(el('span','by'+(by==='你'?' me':''),by==='你'?'你說':by));ink(p,x.q);box.append(p);if(open||(x.q[0]==='「'&&!x.q.includes('」')))open=p}shut()}
+/* 碎鏡子：形狀照圖上的縫描的 */
+const CUT={7:['407,60 500,63 590,112 651,190 405,360','667,208 718,290 720,390 690,482 422,378','410,400 698,502 640,620 530,686','392,408 514,690 440,720 330,712 235,672','372,398 218,656 120,580 82,405','168,152 375,372 70,397 72,290 100,215','388,66 385,362 182,140 250,88'],
+9:['298,82 400,55 515,92 400,362','535,100 630,135 674,222 422,362','678,240 720,330 702,452 426,387','430,408 705,472 670,580 598,632','407,418 582,638 500,690 374,716','388,415 360,710 260,690 198,630','370,400 188,618 110,560 80,432','120,233 365,380 72,413 62,330','285,90 378,365 125,220 175,140']};
+function mirror(){
+ const mine=ORDER[s.who],H=s.who==='H',N=H?9:7,nx=nextPiece(),cx=H?390:394;
+ return `<svg id="mirror" viewBox="0 0 800 800" role="group" aria-label="碎掉的雕花鏡，${H?'九':'七'}片"><defs><radialGradient id="mg"><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="mm"><circle cx="${cx}" cy="386" r="392" fill="url(#mg)"/></mask></defs>`+
+ CUT[N].map((p,i)=>`<polygon points="${p}" fill="${(C[color(i+1)]||['#4a525a'])[0]}"/>`).join('')+`<image href="img/${H?'nine':'seven'}.webp" width="800" height="800" mask="url(#mm)"/>`+
+ CUT[N].map((p,i)=>{const n=i+1,has=mine.includes(n),old=s.seen[s.who+n],on=has&&(old||n===nx),P=p.split(' ').map(v=>v.split(',').map(Number)),x0=P.reduce((a,v)=>a+v[0],0)/P.length,y0=P.reduce((a,v)=>a+v[1],0)/P.length,x=x0+(x0-cx)*.12,nm=H?HP[n].split('/'):n===1?['公園','醫院']:[pname(s.who,n)],tx=has?(old?[...nm,'走過了']:nm):[],y=y0+(y0-386)*.12-(tx.length-1)*21+13;
+ return `<g data-n="${n}" ${on?`data-go="${n}"`:''}><polygon points="${p}" fill="#070a0e" opacity="${n===nx?0:has?(old?.5:.42):.84}"/><polygon class="lit" points="${p}"/>${n===nx?`<polygon class="nx" points="${p}" fill="#ffffff2e" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>`:''}<text x="${x.toFixed(0)}" y="${y.toFixed(0)}">${tx.map((w,j)=>`<tspan x="${x.toFixed(0)}" ${j?'dy="42"':''}>${w}</tspan>`).join('')}</text></g>`}).join('')+'</svg>'}
+/* ───── 動手 ───── */
+const wait=f=>{let d=0;return ()=>{if(!d){d=1;f()}}};
+const over=(a,b)=>{const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),x=p.x+p.width/2,y=p.y+p.height/2;return x>q.x-26&&x<q.right+26&&y>q.y-26&&y<q.bottom+26};
+/* 抓著東西動：move(位移x,位移y)，up(有沒有真的動過) */
+function grab(b,move,up){let x0,y0,on=0,far=0;
+ b.onpointerdown=e=>{on=1;far=0;x0=e.clientX;y0=e.clientY;b.classList.remove('back');try{b.setPointerCapture(e.pointerId)}catch{}};
+ b.onpointermove=e=>{if(!on)return;const x=e.clientX-x0,y=e.clientY-y0;far=Math.max(far,Math.hypot(x,y));move(x,y)};
+ b.onpointerup=b.onpointercancel=()=>{if(on){on=0;up(far>7)}}}
+/* 有圖就拿圖，圖沒來就用字 */
+const chip=o=>{const k=PROP[cid()];if(!k)return btn(o.t,'chip');const b=el('button','chip im '+(k==='hand'?'tall':k)),m=face(k);b.type='button';b.setAttribute('aria-label',o.t);m.onerror=()=>{b.className='chip';b.textContent=o.t};b.append(m);return b};
+const K={
+hold(o,a,end,box,acts){const b=btn(a.l,'hold');b.prepend(el('i'));let h=0,down=0,short=0,t=0;const ms=o.ms||1100;
+ if(o.g){const[k,c]=POUR[o.g],g=el('div','pour '+c);if(k==='blue')g.style.setProperty('--full','44%');for(let i=0;i<2;i++){const m=face(k);m.className='';g.append(m)}box.append(g)}
+ B.dataset.h=o.f;const set=v=>B.style.setProperty('--h',(h=Math.min(1,Math.max(0,v))).toFixed(3));
+ const run=n=>{const dt=Math.min(160,n-(t||n));t=n;set(h+(down?dt/ms:-dt/500));if(h>=1){B.classList.remove('down');end();return}if(down||h>0)loop=requestAnimationFrame(run);else t=0};
+ const go=v=>{down=v;B.classList.toggle('down',!!v);cancelAnimationFrame(loop);t=0;loop=requestAnimationFrame(run)};
+ b.onpointerdown=e=>{try{b.setPointerCapture(e.pointerId)}catch{}go(1)};
+ b.onpointerup=b.onpointercancel=()=>{if(!down)return;if(h<.3&&++short>=3){end();return}go(0)};
+ b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail)end()};
+ acts.append(b);return b},
+drag(o,a,end,box){const p=el('div','play drag'),b=chip(o),t=el('div','slot',o.to);let n=0;p.append(b,t);box.append(p);
+ const mv=(x,y)=>b.style.transform=`translate(${x}px,${y}px)`,home=()=>{b.classList.add('back');mv(0,0)};
+ const fly=()=>{const q=t.getBoundingClientRect(),r=b.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(b).transform);b.classList.add('back');mv(m.e+q.x+q.width/2-r.x-r.width/2,m.f+q.y+q.height/2-r.y-r.height/2+(o.miss?0:26))};
+ const near=()=>{const q=t.getBoundingClientRect(),r=b.getBoundingClientRect();return Math.hypot(q.x+q.width/2-r.x-r.width/2,q.y+q.height/2-r.y-r.height/2)<q.width*.75};
+  const hit=()=>{t.classList.remove('near');if(o.miss){n++;fly();later(()=>{t.classList.add('no');home();later(()=>t.classList.remove('no'),350)},260);if(n>1)later(end,900);return}fly();t.classList.add('ok');t.style.alignItems='start';later(end,480)};
+ grab(b,(x,y)=>{mv(x,y);b.classList.add('held');t.classList.toggle('near',near())},moved=>{b.classList.remove('held');t.classList.remove('near');if(over(b,t))hit();else if(!moved&&n++)hit();else{home();if(!moved){b.classList.add('no');later(()=>b.classList.remove('no'),350)}}});
+ return p},
+slide(o,a,end,box){const p=el('div','play slide'),r=el('div','rail'),b=chip(o);if(PROP[cid()]==='stick')r.classList.add('strike');r.append(el('u'),el('em','',o.r));p.append(r,b);box.append(p);let n=0,v=0;
+ const max=()=>p.clientWidth-b.offsetWidth,set=x=>{v=Math.min(1,Math.max(0,x/max()));b.style.transform=`translateX(${v*max()}px)`;p.style.setProperty('--s',v);ST.style.setProperty('--s',v)};let full=0;
+ const back=()=>{b.classList.add('back');set(0)},ok=()=>{if(full)return;full=1;set(max());if(PROP[cid()]==='stick'){const f=el('i','spark');p.append(f);later(()=>f.remove(),450)}if(++n<(o.n||1)){r.classList.add('no');later(()=>{full=0;r.classList.remove('no');back()},420)}else later(end,420)};
+ grab(b,x=>{if(!full){set(x);if(v>.94)ok()}},moved=>{if(full)return;if(v>.8)ok();else back();if(!moved){b.classList.add('no');later(()=>b.classList.remove('no'),350)}});
+ return p},
+tapn(o,a,end,box){const p=el('button','play tapn '+(o.c||'')),t=el('b','ghost',o.w[0]);p.type='button';p.setAttribute('aria-label',a.l);let n=0;p.append(t);box.append(p);
+ p.onclick=e=>{if(!e.detail)return end();if(n>=o.w.length)return;t.className='';p.classList.remove('hit');void t.offsetWidth;t.textContent=o.w[n++];t.className='go';p.classList.add('hit');ST.style.setProperty('--lit',n/o.w.length);o.c==='knock'?bump('thud'):aim(n*.07);if(n===o.w.length)later(end,o.c==='wind'?720:460)};return p},
+pick(o,a,end,box){const p=el('div','play pick '+(o.c||'')),N=o.w.length;let n=0;o.w.forEach((w,i)=>{const b=btn(w);if(o.c==='shard'){const m=face('shard'+(i+1));b.className='im';b.setAttribute('aria-label','碎片');m.onerror=()=>{b.className='';b.textContent=w};b.textContent='';b.append(m)}b.style.left=`${3+i*(80/N)+(i%2?2:0)}%`;b.style.top=`${[8,62,30,58,14][i]}px`;b.style.rotate=`${[-8,6,-3,9,-6][i]}deg`;
+  b.onclick=()=>{if(b.classList.contains('gone'))return;b.classList.add('gone');if(++n===N)later(end,380)};p.append(b)});box.append(p);return p},
+shake(o,a,end,box){const p=el('div','play shake'),b=btn(o.t,'chip');p.append(b);box.append(p);let last=0,dir=0,turn=0,taps=0;
+ grab(b,x=>{const m=Math.max(-90,Math.min(90,x));b.style.transform=`translateX(${m}px) rotate(${m/8}deg)`;if(Math.abs(x-last)>16){const d=Math.sign(x-last);if(dir&&d!==dir&&++turn===3)later(end,200);dir=d;last=x}},moved=>{b.classList.add('back');b.style.transform='';if(!moved){b.classList.add('no');later(()=>b.classList.remove('no'),350);if(++taps===3)end()}});return p},
+wipe(o,a,end,box){return glass('wipe',o,end,box)},draw(o,a,end,box){return glass('draw',o,end,box)}};
+function glass(kind,o,end,box){const p=el('div','play haspic '+kind),c=el('canvas');if(o.r)p.append(el('b','',o.r));p.append(c);box.append(p);
+ const w=p.clientWidth,h=p.clientHeight,x=c.getContext('2d'),seen=new Set();c.width=w*2;c.height=h*2;x.scale(2,2);const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#dfe8ed');g.addColorStop(1,'#a9bbc6');x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.globalCompositeOperation='destination-out';x.lineCap=x.lineJoin='round';x.lineWidth=kind==='wipe'?54:11;let on=0,px,py,len=0,t=0,ended=0;
+ const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.x)*w/r.width,(e.clientY-r.y)*h/r.height]};
+ const fine=ms=>{ended=1;if(kind==='wipe')c.style.opacity=0;later(end,ms)};
+ c.onpointerdown=e=>{on=1;clearTimeout(t);[px,py]=at(e);try{c.setPointerCapture(e.pointerId)}catch{}};
+ c.onpointermove=e=>{if(!on||ended)return;const[a,b]=at(e);x.beginPath();x.moveTo(px,py);x.lineTo(a,b);x.stroke();const d=Math.hypot(a-px,b-py),k=Math.max(1,Math.ceil(d/12));for(let i=0;i<=k;i++)seen.add(Math.floor((px+(a-px)*i/k)/w*9)+','+Math.floor((py+(b-py)*i/k)/h*4));len+=d;px=a;py=b;if(kind==='wipe'&&seen.size>=15)fine(800)};
+ c.onpointerup=c.onpointercancel=()=>{on=0;if(kind==='draw'&&len>70&&!ended){t=setTimeout(()=>fine(0),900);live.push(t)}};return p}
+/* ───── 一張卡 ───── */
+function draw(){
+ gen++;live.forEach(clearTimeout);live=[];cancelAnimationFrame(loop);delete B.dataset.h;B.style.setProperty('--h',0);only=fin=null;
+ const box=$('box');box.textContent='';let acts=[],label='',place='',fx='',g=null;const sh=el('div','sheet'),A1=el('div');A1.id='acts';
+ if(s.v==='card'){
+  const[p,t,a]=raw();place=p;label=no();fx=FX[cid()];g=!fast&&G[cid()]||null;
+  if(cid()==='T0.1')sh.append(el('h1','','威士忌‧情人‧糖'));
+  if(SOUL.includes(cid()))sh.append(el('span','soul'));
+  lines(sh,s.pre,1);lines(sh,t);acts=a;
+  if(a[0].k){const key=s.i;if(!s.shuf[key])s.shuf[key]=[0,1,2,3].map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);acts=s.shuf[key].map(i=>a[i])}
+  if(cid()==='T0.1')sh.append(el('p','s','先做五題小測驗，才知道你是誰。大字是小說原句，小字是 Claude 補的。覺得怪就按「記一筆」。'));
+ }else if(s.v==='map'){
+  place='map';label='鏡子';const left=lit(),nx=nextPiece();
+  sh.append(el('h2','',left.length===ORDER[s.who].length?'每一片裡面，都有一個地方。':`還有 ${left.length} 片沒走。`));
+  sh.insertAdjacentHTML('beforeend',mirror());const say=el('p','c');say.id='say';say.setAttribute('role','status');say.textContent=nx?'碰一下發亮的那一片。':'';sh.append(say);
+  const fl=fate();if(fl){const p=el('p','c taste',fl==='d'?'口袋裡，鏡子亮了一下。':'口袋裡，有'+ITEM[fl]+'的味道。');p.dataset.e=fl;sh.append(p)}
+  acts=nx?[{l:'走進：'+pname(s.who,nx),fn:()=>enter(s.who+nx)}]:[{l:'每一片都走完了',fn:()=>finish()}];
+ }else if(s.v==='wrap'){
+  const n1=+s.deck[1];place=color(n1);label='糖紙 '+{M:1,L:2,H:3,W:4}[s.deck[0]]+n1;const w=el('div','paper');w.append(el('p','q',WRAP[s.deck]));
+  const n=nameOf(s.who);w.append(el('p','s','撿到的人：'+(n||(s.who==='L'?'沈＿（後面還起霧）':'一身灰的他'))));sh.append(el('p','c','撿到一張糖紙。'),w);
+  acts=[{l:'收進口袋',fn:()=>{s.seen[s.deck]=1;s.names[s.who]=nameOf(s.who);s.v='map';if(!nextPiece())finish()}},{l:'這一片再走一次',lite:1,fn:()=>enter(s.who+n1)}];
+ }else if(s.v==='end'){
+  const[nm,p,t]=END[s.who][s.e];
+  if(!s.j){place='map';label='走完了';sh.append(el('h2','','你走完了。'),el('p','c','你一路上選的，把你帶到這裡：'));const u=el('ul','pk');for(const x of Object.values(s.pick).filter(x=>x.w===s.who&&x.to===s.e).slice(-4)){const li=el('li','',x.l);li.prepend(el('small','',pname(s.who,x.at)));u.append(li)}sh.append(u);
+   acts=[{l:ITEM[s.e],gd:s.e,fn:()=>{s.j=1}}]}
+  else{place=p;label='結局 '+SEAL[s.who]+('abcd'.indexOf(s.e)+1);sh.append(el('p','s','結局：'+nm));lines(sh,t);sh.append(el('p','q big','留在那裡，就好。'));acts=[{l:'把鏡子翻面',fn:()=>{s.v='flip'}}]}
+ }else{
+  place='map';label='換一種選法';const all='MLHW'.split('').every(w=>s.done[w]),got=s.ends[s.who]||{},es=Object.keys(END[s.who]),n0=es.filter(e=>got[e]).length;
+  sh.append(el('h2','',n0<es.length?'選得不一樣，會走到別的結局。':PN[s.who]+'的結局，你都走過了。'),el('p','c',`${PN[s.who]}有 ${es.length} 種結局，你走過 ${n0} 種。`));
+  const u=el('div','got');for(const e of es){const x=el('span','',got[e]?END[s.who][e][0]:'還沒走到');if(got[e])x.dataset.e=e;u.append(x)}sh.append(u);if(all)sh.append(el('p','c','四個人都走完了。鏡子可以拼起來了。'));
+  const as=w=>()=>{const keep={done:s.done,names:s.names,seen:s.seen,ends:s.ends};s={...fresh(),...keep};for(const n of ORDER[w])delete s.seen[w+n];s.who=w;s.start='';setPath(ORDER[w][0]);const p=s.path;enter(w+'0');s.path=p};
+  acts=[...(all?[{l:'把鏡子拼起來',fn:()=>enter('Z')}]:[]),{l:'再當一次'+PN[s.who]+'，選不一樣的',fn:as(s.who)},{l:'再做一次測驗',lite:1,fn:()=>{const k={done:s.done,names:s.names,ends:s.ends};s={...fresh(),...k,i:1}}},...'MLHW'.split('').filter(w=>w!==s.who&&(all||!s.done[w])).map(w=>({l:'從頭當'+PN[w],lite:1,fn:as(w)}))]}
+ whoBar();
+ paint(place,fx);if(s.v==='card')B.style.setProperty('--open',(s.i/(D[s.deck].length-1||1)).toFixed(2));
+ box.append(sh);
+ if(s.v==='card'&&s.i===0&&S[place]&&s.deck!=='T')box.append(el('p','s out','聲音：'+S[place]));
+ if(g){const a=typeof acts[0]==='string'?{l:acts[0]}:acts[0],end=wait(()=>{const v=AFTER[cid()];if(v&&!still.matches){show(v);later(()=>act(a),1600)}else act(a)});fin=end;
+  if(g[0]!=='hold')A1.append(you(el('p','cap',g[1].l||a.l),g[1].l||a.l));
+  const t=K[g[0]](g[1],a,end,box,A1);A1.append(el('p','how',HOW[g[0]]));box.append(A1);
+  later(()=>t.classList.add('hint'),1600);t.addEventListener('pointerdown',()=>t.classList.remove('hint'));
+  later(()=>{const b=btn('繼續','lite');b.id='skip';b.onclick=end;A1.append(b)},14000)
+ }else{
+  acts.forEach(a=>{const o=typeof a==='string'?{l:a}:a,k=FACE[o.b||o.gd],b=btn(o.l,(o.lite?'lite':'')+(k?' gd face1':''));if(k)b.prepend(face(k));else if(s.v==='card'&&cid()==='L5.2'){b.classList.add('th');b.prepend(face(FACE[o.to]))}if(o.b)A1.className='trio';b.onclick=()=>act(a);A1.append(b)});box.append(A1);
+  if(s.v==='card'&&acts.length===1)only=acts[0]}
+ [...sh.children,...A1.children].forEach((e,i)=>e.style.setProperty('--n',i));$('look').textContent='看圖';$('look').setAttribute('aria-pressed','false');
+ $('no').textContent='';$('no').append(el('b','',label),s.v==='card'&&s.deck.length>1?`${s.i+1}／${D[s.deck].length}`:'');
+ $('back').disabled=!hist.length;scrollTo(0,0);save()}
+function finish(){const e=fate()||Object.keys(END[s.who])[0];s.done[s.who]=1;s.ends={...s.ends,[s.who]:{...s.ends[s.who],[e]:1}};s.v='end';s.e=e;s.j=0}
+/* ───── 摸到哪裡，哪裡就有反應 ───── */
+addEventListener('pointerdown',e=>{const t=$('tap');t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';t.classList.remove('go');void t.offsetWidth;t.classList.add('go')});
+addEventListener('pointermove',e=>B.style.setProperty('--mx',(22+56*e.clientX/innerWidth).toFixed(1)));
+const wiggle=(e,c='nudge')=>{e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)};
+document.querySelector('main').addEventListener('click',e=>{
+ const g=e.target.closest('#mirror g');
+ if(g){const n=+g.dataset.n;if(g.dataset.go)act({fn:()=>enter(s.who+n)});else{wiggle(g,'no');$('say').textContent=ORDER[s.who].includes(n)?'還沒輪到這一片。先碰發亮的那一片。':PN[s.who]+'沒有去過這裡。'}return}
+ if(e.target.closest('button,.play')||!getSelection().isCollapsed)return;
+ if(only)act(only);else if(fin)$('box').querySelector('.play,.hold')?.classList.add('hint');else wiggle($('acts'))});
+$('back').onclick=()=>{if(hist.length&&!busy){s=JSON.parse(hist.pop());draw()}};
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||([' ','Enter'].includes(e.key)&&e.target.closest?.('button')))return;const b=[...document.querySelectorAll('#acts button')];
+ if(['ArrowRight',' ','Enter'].includes(e.key)&&(fin||b.filter(x=>!x.classList.contains('lite')).length===1)){e.preventDefault();fin?fin():b.find(x=>!x.classList.contains('lite')).click()}else if(/^[1-6]$/.test(e.key)&&b[e.key-1]&&!fin)b[e.key-1].click();else if(e.key==='ArrowLeft')$('back').click()});
+/* ───── 只看圖：字先躲起來，再摸一下就回來 ───── */
+const look=on=>{B.classList.toggle('look',on);$('look').textContent=on?'看字':'看圖';$('look').setAttribute('aria-pressed',String(on))};
+$('look').onclick=()=>look(!B.classList.contains('look'));
+addEventListener('click',e=>{if(B.classList.contains('look')&&!e.target.closest('#look')){look(false);e.stopPropagation();e.preventDefault()}},true);
+/* ───── 跳到 ───── */
+const jl=$('jl');
+function jumpList(){jl.textContent='';const w=known()&&s.who;$('jt').textContent=w?'你是'+(nameOf(w)||(w==='L'?'沈＿':'一身灰的他'))+'，要去哪一片？':'先做完測驗';
+ if(!w){jl.append(el('p','s','做完五題，才知道你是誰，也才知道你去過哪裡。'));return}
+ const r=el('div','row');for(const n of ORDER[w]){const b=el('button','',pname(w,n));b.onclick=()=>{hist.push(JSON.stringify(s));const p=s.path.length?s.path:(setPath(n),s.path);enter(w+n);s.path=p;$('dj').close();draw()};r.append(b)}jl.append(r);
+ const z=el('div','row');for(const e in END[w]){const b=el('button','',ITEM[e]);b.onclick=()=>{hist.push(JSON.stringify(s));s.v='end';s.e=e;s.j=1;$('dj').close();draw()};z.append(b)}jl.append(el('p','s','校稿用：直接看結局'),z)}
+const fmark=()=>$('jf').setAttribute('aria-pressed',String(fast));
+$('jf').onclick=()=>{fast=!fast;fmark();draw()};
+$('jump').onclick=()=>{fmark();jumpList();$('dj').showModal()};$('jx').onclick=()=>$('dj').close();
+$('j0').onclick=()=>{hist.push(JSON.stringify(s));s=fresh();$('dj').close();draw()};
+/* ───── 記一筆 ───── */
+const TAGS=['字怪怪的','不像這個人','時空亂了','看不懂','太長','太快'];
+for(const t of TAGS){const b=el('button','',t);b.setAttribute('aria-pressed','false');b.onclick=()=>{tag=tag===t?'':t;marks()};$('tags').append(b)}
+const marks=()=>[...$('tags').children].forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===tag)));
+const here=()=>{const w=s.who?PN[s.who]:'測驗';return `${$('no').querySelector('b').textContent} 號（${w}）`};
+const first=()=>($('box').querySelector('.q,.c,h2')?.textContent||'').slice(0,16);
+const text=()=>notes.map(n=>`${n.at}「${n.f}」${n.tag?'【'+n.tag+'】':''}${n.t}`).join('\n');
+function list(){const u=$('list');u.textContent='';notes.forEach((n,i)=>{const li=el('li'),b=el('button','','拿掉');b.onclick=()=>{notes.splice(i,1);save();list()};li.append(el('span','',`${n.at} ${n.tag} ${n.t}`),b);u.append(li)});$('note').textContent=notes.length?`記一筆 ${notes.length}`:'記一筆'}
+$('note').onclick=()=>{$('nt').textContent='記一筆：'+here();$('txt').value=draft;$('msg').textContent='';list();$('dn').showModal()};
+$('txt').oninput=()=>{draft=$('txt').value;save()};
+$('add').onclick=()=>{const t=$('txt').value.trim();if(!t&&!tag){$('msg').textContent='先選一個，或寫幾個字。';return}notes.push({at:here(),f:first(),tag,t});draft='';tag='';$('txt').value='';marks();save();list();$('msg').textContent='記好了。'};
+$('copy').onclick=async()=>{if(!notes.length){$('msg').textContent='還沒有記任何一筆。';return}try{await navigator.clipboard.writeText(text());$('msg').textContent='複製好了，貼給 Claude 就可以。'}catch{$('txt').value=text();$('txt').select();$('msg').textContent='按 Ctrl+C 複製上面這些字。'}};
+$('nx').onclick=()=>$('dn').close();
+/* ───── 開始 ───── */
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
+const start=o=>{load(o&&o.s?o:saved);list();draw()};
+window.claude?.hot?.snapshot?.(()=>dump());
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+
+}
+</script></body></html>
