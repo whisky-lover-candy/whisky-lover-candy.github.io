@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
-<title>威士忌情人糖 文字圖卡版</title>
-<meta name="claude:search" content="一個用文字圖卡玩的小說式遊戲草稿。先做五題雨夜超市的心理測驗，決定你是哪一個人，再用同一個人走過碎鏡子裡的每個地方，最後選一個時空留下。每個地方都有自己的畫：酒紅色的老酒館、下雨的藍色超市、橘黃路燈的港口。手機上圖在上面、字在下面；電腦上左邊是圖、右邊是字。要用手敲門、劃火柴、擦霧、拖糖果，故事才往前走。每張卡有號碼，可以記下哪裡怪怪的。像互動小說、視覺小說的試玩版。">
+<title>威士忌‧情人‧糖</title>
+<link rel="icon" type="image/png" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="description" content="下雨的夜裡，一家快要打烊的超市。你在等一個很重要的人。《威士忌‧情人‧糖》小說式遊戲。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -224,13 +225,13 @@ body.pic[data-v=ride]{--ink:#402303;--bb:#402303;--bi:#ffeeb0}.pic[data-v=ride] 
 .pic .s.out{opacity:.85;margin-top:-4px}
 .pic[data-p=door] header,.pic[data-p=door] #acts .cap,.pic[data-p=door] .how,.pic[data-p=door] .play,.pic[data-p=door] .s.out{color:var(--ink)}
 /* 只看圖 */
-#look{position:absolute;right:16px;top:0;z-index:3;min-height:44px;padding:4px 16px;border-radius:22px;border:1px solid #ffffff70;background:#0005;color:#fff;font-size:15px;display:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.pic #look{display:block}
-#box{transition:opacity .4s,transform .4s}.look #box{opacity:0;transform:translateY(26px);pointer-events:none}.look .shade{opacity:0}.look header{opacity:.0;pointer-events:none}.look .frame{top:max(0px,calc((100% - 150vw)/2))}.look .sqr .frame{top:calc((100% - 100vw)/2)}
+
+#box{transition:opacity .4s,transform .4s}
 /* 字一句一句出來、按鈕會浮起來和按下去 */
 .sheet>*,#acts>*{animation:rise .55s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--n,0)*110ms)}@keyframes rise{from{opacity:0;translate:0 12px}}
 #acts button{transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s,filter .3s}
-@media(hover:hover){#acts button:not(.hold):hover{transform:translateY(-5px);box-shadow:0 12px 26px #0006;filter:brightness(1.06)}header button:not(:disabled):hover,#look:hover{background:#ffffff38}.chip.im:hover .face{scale:1.07}#mirror g[data-go]:hover .lit{opacity:.34}}
-#acts button:active,.tapn:active,header button:active,#look:active{transform:scale(.97);transition-duration:.08s}
+@media(hover:hover){#acts button:not(.hold):hover{transform:translateY(-5px);box-shadow:0 12px 26px #0006;filter:brightness(1.06)}.chip.im:hover .face{scale:1.07}#mirror g[data-go]:hover .lit{opacity:.34}}
+#acts button:active,.tapn:active{transform:scale(.97);transition-duration:.08s}
 #tap::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--ac);opacity:0}#tap.go::after{animation:tap .7s .12s}
 /* 拿得起來的東西 */
 .face{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block;filter:drop-shadow(0 8px 12px #0009);transition:scale .3s,rotate .3s,opacity .5s}
@@ -263,7 +264,7 @@ body.pic[data-v=ride]{--ink:#402303;--bb:#402303;--bi:#ffeeb0}.pic[data-v=ride] 
  .sqr .frame,.look .sqr .frame{width:min(100vh,50vw);height:auto;aspect-ratio:1;top:calc((100% - min(100vh,50vw))/2);-webkit-mask:linear-gradient(90deg,#000 80%,#0000),linear-gradient(#0000,#000 12% 88%,#0000);mask:linear-gradient(90deg,#000 80%,#0000),linear-gradient(#0000,#000 12% 88%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
  .shade{background:linear-gradient(90deg,#0000 calc(var(--pw)*.72),color-mix(in srgb,var(--deep) 72%,#0000) var(--pw))}.pic[data-v=ride] .shade{background:linear-gradient(90deg,#0000 calc(var(--pw)*.72),#f1dcc4c8 var(--pw))}
  .look .frame{top:0}.pic[data-p] .sheet{margin-top:auto;margin-bottom:0}.pic[data-p] #acts{margin-bottom:auto}.pic[data-p] #box{padding:14px 28px 28px;gap:16px}
- .pic .q{font-size:clamp(20px,2.1vw,27px);line-height:1.65}#look{position:fixed;right:auto;left:18px;bottom:18px;top:auto}.inmir{font-size:min(9vw,13vh)}
+ .pic .q{font-size:clamp(20px,2.1vw,27px);line-height:1.65}.inmir{font-size:min(9vw,13vh)}
 }
 @media(min-aspect-ratio:1/1) and (min-width:600px) and (max-height:520px){.pic[data-p] #box{padding:4px 18px 14px;gap:9px}header{padding-block:4px}.pic .play{height:118px}.pic[data-p=lobby] .sheet{height:200px;min-height:0}#mirror{width:min(300px,78vh)}}
 @media(prefers-reduced-motion:reduce){.drift,.mote{transform:none}#stage .rain{opacity:.25}}
@@ -281,7 +282,7 @@ body.pic[data-v=ride]{--ink:#402303;--bb:#402303;--bi:#ffeeb0}.pic[data-v=ride] 
  #box:has(#mirror){display:grid;max-width:1080px;grid-template-columns:min(74vh,54%) minmax(0,1fr);column-gap:40px;row-gap:14px;align-content:center}
  #box:has(#mirror) .sheet{display:contents}#box:has(#mirror) #mirror{grid-column:1;grid-row:1/span 7;width:100%;align-self:center}#box:has(#mirror) :is(h2,p,#acts){grid-column:2;text-align:start}
 }
-@media(min-aspect-ratio:1/1) and (min-width:600px) and (max-height:520px){#who{flex-basis:auto;order:1}#jump{order:2}#note{order:3}#no{margin-inline:0 auto}#box:has(#mirror){padding-block:2px 6px}}
+@media(min-aspect-ratio:1/1) and (min-width:600px) and (max-height:520px){#who{flex-basis:auto;order:1}#box:has(#mirror){padding-block:2px 6px}}
 @media(min-aspect-ratio:1/1) and (min-width:600px){#box:has(#mirror){grid-template-rows:1fr auto auto auto 1fr}#box:has(#mirror) #mirror{grid-row:1/span 5}#box:has(#mirror) h2{align-self:end}#box:has(#mirror) #acts{grid-row:5;align-self:start;margin:4px 0 0}}
 @media(max-aspect-ratio:1/1),(max-width:599px){.low1 .frame{top:58px;-webkit-mask:linear-gradient(#0000,#000 9% 76%,#0000 99%);mask:linear-gradient(#0000,#000 9% 76%,#0000 99%)}.pic[data-p=lobby] .shade{background:linear-gradient(#000a,#0000 130px),linear-gradient(#0000 20%,color-mix(in srgb,var(--deep) 80%,#0000) 48%,var(--deep) 90%)}}
 html{overflow-x:clip}
@@ -327,16 +328,13 @@ html{overflow-x:clip}
 </style></head><body data-p="sky">
 <div id="bg"></div>
 <div id="stage"></div>
-<div id="app"><header><button id="back">上一張</button><div id="no"></div><button id="jump">跳到</button><button id="note">記一筆</button><div id="who" hidden></div></header>
-<main><article id="box"></article><button id="look" aria-pressed="false">看圖</button></main></div>
+<div id="app"><header><div id="who" hidden></div></header>
+<main><article id="box"></article></main></div>
 <div id="veil"></div><div id="tap"></div>
-<dialog id="dj"><h2 id="jt">直接跳到哪裡</h2><div class="row"><button id="jf" aria-pressed="false">快快玩：不用動手，按一下就過</button></div><div id="jl"></div><div class="row"><button id="j0">從頭做測驗</button><button class="go" id="jx">關起來</button></div></dialog>
-<dialog id="dn"><h2 id="nt">記一筆</h2><div class="row" id="tags"></div><textarea id="txt" aria-label="哪裡怪怪的" placeholder="哪裡怪怪的？不寫也可以"></textarea><div class="row"><button class="go" id="add">記下來</button><button id="copy">複製全部，貼給 Claude</button><button id="nx">關起來</button></div><p class="s" id="msg" role="status"></p><ul id="list"></ul></dialog>
 <script>
 {
 /* ── 每個地方 [底色, 字, 亮點]（給碎鏡子用）── */
 const C={sky:['#9aa0a6','#111417'],shop:['#a9bac6','#142430'],park:['#7a3560','#fff3e4'],door:['#f3bd6e','#2b1607'],lobby:['#bdb7aa','#23201b'],bar:['#6b1022','#f7dc9a'],white:['#fbfbf8','#1c1c1c'],street:['#3b5466','#eef5f8'],port:['#0f2d63','#ffc06a'],empty:['#b7b9bb','#17191b'],old:['#2b817a','#ffffff']};
-const S={shop:'日光燈的聲音、雨聲',park:'蟬聲、球場的人聲',sun:'遊樂園、球場的人聲',ward:'很安靜',door:'很安靜，只有敲門聲',lobby:'電梯的聲音',bar:'杯子聲、壓低的笑聲',night:'遠遠的車聲',street:'雨聲、腳步聲',port:'海浪、遠遠的鳴笛',empty:'細細的嗡嗡聲',roof:'風聲',old:'噴水池的水聲',white:'什麼聲音都沒有'};
 const I=(...c)=>c.map(x=>`<i class="${x}"></i>`).join('');
 const BG={white:I('flash')};
 const q=t=>({q:t}),c=t=>({c:t}),f=(w,t)=>({c:t,w});
@@ -355,7 +353,7 @@ const WRAP={
  H1:'你永遠無法完全了解一個人。',H2:'感情從人而來，都需要循環，就當休息吧。',H3:'妳的夢還是我的？',H4:'就像喝了太多咖啡而造成的心悸',H5:'是不是這樣我才老看不清她的雙眼。',H6:'不喜歡。但還是要吃。',H7:'沒腳又不是鳥的也不多了。',H8:'真正醉了之後，所有回憶、情感都被放大，我無法逃避',H9:'好像有人說過說謊沒糖吃。',
  W1:'好特別的糖果。',W2:'如果我是水，希望是雨。',W3:'有的時候，其實就在最相似的對面。',W4:'難道”他”指的是…？',W5:'她應該是不小心，在夢裡，偷了別人的回憶。',W6:'知道要過去了，這樣的一刻要過了，他們把握不住，只能回憶。',W7:'時機到了，妳便知道'};
 const kiss=q('曰將煙透過雙唇吹進微的口中，這冰涼又濕潤的雙唇是誰的，你我不分，你我難分。可惜鳴笛聲如此悠揚，依然淹沒不了，風中的秘密。');
-/* ── 卡片：[地方, [字], [按鈕]]　q＝小說原句　c＝Claude 補的 ── */
+/* ── 卡片：[地方, [字], [按鈕]]　q＝小說原句　c＝補的字 ── */
 const D={
 T:[
  ['sky',[q('灰濛濛的天空，好像裂開了一道細縫…'),c('這個故事裡有人離開，也有人很難過。如果你現在也很難，先不玩沒關係。安心專線 1925，二十四小時有人接。')],['碰一下那道細縫']],
@@ -402,7 +400,7 @@ M5:[
  ['street',[q('曰往前走了，沒有撐傘')],['一直走']],
  ['street',[c('你的外套，還披在她身上。')],[{l:'外套，就不拿了',to:'b'},{l:'明天下班，再去拿外套',to:'c'}]]],
 M6:[
- ['port',[q('黑夜、橘黃路燈、深邃藍港口。'),q('港邊的風夾著濕氣特別的涼，那路燈昏暗一閃一爍，倒映出夜半裡憂愁的漸層。'),q('風聲大於腳步聲，聽不見，他們彼此一起向前的證明。'),c('♪ 這裡會放〈情人〉。')],['往前走']],
+ ['port',[q('黑夜、橘黃路燈、深邃藍港口。'),q('港邊的風夾著濕氣特別的涼，那路燈昏暗一閃一爍，倒映出夜半裡憂愁的漸層。'),q('風聲大於腳步聲，聽不見，他們彼此一起向前的證明。')],['往前走']],
  ['port',[c('她一直搓著手。'),q('「因為…我口袋很冰。」')],['把她的手放進自己口袋']],
  ['port',[q('知道要過去了，這樣的一刻要過了，他們把握不住，只能回憶。')],['說出一個名字：「沈亮。」']],
  ['port',[q('莫曰拋出了個名字，拋在風裡，吹起了秘密。'),q('火柴怎麼樣都劃不上')],['再劃一次']],
@@ -458,7 +456,7 @@ L5:[
  ['shop',[q('「那跟我來吧！」'),{two:1}],['跟他走']]],
 /* ───── 阿灰／越深 ───── */
 H1:[
- ['old',[c('（暫時的字，等作者寫。）'),c('很久以前的豫霖。大家叫你越深。'),c('有個很小的女孩，常跟著你玩。她叫施微。')],['陪她玩水']],
+ ['old',[c('很久以前的豫霖。大家叫你越深。'),c('有個很小的女孩，常跟著你玩。她叫施微。')],['陪她玩水']],
  ['old',[c('後來，她很早就離開豫霖了。'),c('你坐在噴水池旁邊，等另一個人。')],['等']],
  ['old',[c('她來了。你不認得這張臉。'),c('可是她笑了。你認得那個笑。')],['跟她說話']],
  ['old',[c('她又不見了。'),c('下一次來的，又是一張新的臉。笑，還是一樣。')],[{l:'問她：「我們見過嗎？」',to:'a'},{l:'什麼都不問',to:'b'}]],
@@ -586,7 +584,7 @@ W5:[
  ['street',[q('「但…妳暖了…也有傘了。」'),c('你請他送你回家。')],['「施微。我叫施微。」']],
  ['street',[q('「莫曰。」'),c('他的外套還在你身上。家裡有一只鑽戒。'),q('她拿著鑽戒走向冰箱，要把鑽戒冰在冰塊裡。')],['關上冰箱']]],
 W6:[
- ['port',[q('黑夜、橘黃路燈、深邃藍港口。'),q('港邊的風夾著濕氣特別的涼，那路燈昏暗一閃一爍，倒映出夜半裡憂愁的漸層。'),q('風聲大於腳步聲，聽不見，他們彼此一起向前的證明。'),c('♪ 這裡會放〈情人〉。')],['往前走']],
+ ['port',[q('黑夜、橘黃路燈、深邃藍港口。'),q('港邊的風夾著濕氣特別的涼，那路燈昏暗一閃一爍，倒映出夜半裡憂愁的漸層。'),q('風聲大於腳步聲，聽不見，他們彼此一起向前的證明。')],['往前走']],
  ['port',[q('「為什麼不放口袋裡？」')],['「因為…我口袋很冰。」']],
  ['port',[q('他笑了，然後把施微的手放進自己口袋'),q('「沈亮。」莫曰拋出了個名字'),f(s=>s.seen.W1,'你想起一顆糖。')],['聽他說']],
  ['port',[q('火柴怎麼樣都劃不上')],['靠近他，用手擋住風']],
@@ -619,7 +617,7 @@ M:{a:['那個夏天','park',[q('天空只剩最後一點殷紫色'),c('你又坐
 L:{a:['那個夏天','park',[q('「走嘛！」亮笑了'),c('他每次都遲到，可是他每次都會來。'),c('停在那個夏天。〈情人〉還在唱，你還是沈亮。')]],
  b:['第一場雪之前','bar',[q('兩人大笑著，一直到咖啡威士忌來了'),c('停在酒保出門買糖的那幾分鐘。糖紙還沒落地，雪還沒下。')]],
  c:['三倍威士忌','shop',[q('蘊到了深的家，等待著深調配的咖啡威士忌'),c('停在他背對著你，慢慢調那一杯的時候。你沒有再問他叫什麼名字。')]]},
-H:{a:['噴水池旁邊','old',[c('（暫時的字，等作者寫。）'),c('你又坐在噴水池旁邊。這次來的是哪一張臉，都沒有關係。'),c('停在她快要笑的那一刻。')]],
+H:{a:['噴水池旁邊','old',[c('你又坐在噴水池旁邊。這次來的是哪一張臉，都沒有關係。'),c('停在她快要笑的那一刻。')]],
  b:['第一場雪之前','bar',[q('他看著，他無法不看這樣的蘊。'),c('你們像小孩子一樣，鬧著說要吃情人糖。'),c('停在酒保出門買糖的那幾分鐘。糖紙還沒落地，雪還沒下。')]],
  c:['她轉過頭來','shop',[q('蘊轉頭了。'),c('外面在清倉大拍賣。你叫了她的名字，她聽見了。'),c('停在你抓住她的手，要走出去的那一刻。')]]},
 W:{a:['那個夏天','sun',[q('她坐在一個會旋轉的飛椅上'),c('那個姊姊又給你一顆糖。你永遠小小的，誰也不認得長大的你。'),c('停在那個夏天。誰都還沒有離開。')]],
@@ -676,12 +674,13 @@ H:['{越深}在多次','{灰}向酒保','{灰}從容地','「還不夠」，{灰
 W:['{她}在上面寫著','{她}坐在一個','{施微}看到醫生','遞給{微}','{她}感到自己的口袋','{微}嚇了一跳','{微}揮舞','給{妳}看見的','{她}看到鏡子','讓{她}想起','而且{她}摸到了','{她}只聽到','{她}卻聽到','{微}趕緊舉起','{她}回過頭','{她}拿著鑽戒','把{施微}的手','與{微}的額頭','{微}撿起時','{她}是被遺棄','{她}摸到一片','{她}必須','{施微}從來','{施微}的淚珠']};
 const SEAL={M:'曰',L:'沈',H:'灰',W:'微'};
 /* ───── 走路的規則 ───── */
-const $=i=>document.getElementById(i),KEY='whisky-cards-1',hist=[],B=document.body;
+const $=i=>document.getElementById(i),KEY='whisky-cards-1',B=document.body;
 const fresh=()=>({v:'card',deck:'T',i:0,k:'',who:'',path:[],seen:{},l:0,y:0,h:0,d:0,pre:[],shuf:{},done:{},names:{},e:'',j:0,start:'',pick:{},ends:{},clr:0,ver:5});
-let s=fresh(),notes=[],draft='',tag='',only=null,fin=null,fast=false,live=[],loop=0,busy=false;
-const load=o=>{if(o?.s?.v&&o.s.ver===5&&(o.s.v!=='card'||D[o.s.deck]))s={...fresh(),...o.s};if(Array.isArray(o?.notes))notes=o.notes;draft=o?.draft||'';fast=!!o?.fast};
-const dump=()=>({s,notes,draft,fast});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(dump()))}catch{}};
+let s=fresh(),only=null,fin=null,live=[],loop=0,busy=false;
+const load=o=>{if(o?.s?.v&&o.s.ver===5&&(o.s.v!=='card'||D[o.s.deck]))s={...fresh(),...o.s};};
+const dump=()=>({s});
+let old=null; /* 上次玩到哪裡：回來時先看到第一頁，再決定接著玩或從頭 */
+const save=()=>{if(old)return;try{localStorage.setItem(KEY,JSON.stringify(dump()))}catch{}};
 const later=(f,ms)=>live.push(setTimeout(f,ms));
 const pname=(w,n)=>w==='H'?HP[n].replace('/',''):n===7?SEVEN[w]:PIECE[n];
 const color=n=>s.who==='H'?(n===1?'old':n===9?'shop':n===8?'white':'bar'):({1:'park',2:'door',3:'bar',4:'white',5:'shop',6:'port'}[n]||{M:'lobby',W:'empty'}[s.who]);
@@ -710,7 +709,6 @@ function act(a){
  if(busy)return;
  if(s.v==='card'&&cid()==='T0.1'&&!B.classList.contains('out')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){busy=true;B.classList.add('out');aim(2.4);setTimeout(()=>{busy=false;go(a)},600)}else go(a)}
 function go(a){
- hist.push(JSON.stringify(s));if(hist.length>300)hist.shift();
  const o=typeof a==='string'?{l:a}:a;
  if(s.v==='card'&&cid()==='W2.2')s.clr=1;
  s.pre=o.r?o.r.map(x=>({...x})):[];
@@ -884,12 +882,11 @@ function draw(){
  gen++;live.forEach(clearTimeout);live=[];cancelAnimationFrame(loop);delete B.dataset.h;B.style.setProperty('--h',0);only=fin=null;
  const box=$('box');box.textContent='';let acts=[],label='',place='',fx='',g=null;const sh=el('div','sheet'),A1=el('div');A1.id='acts';
  if(s.v==='card'){
-  const[p,t,a]=raw();place=p;label=no();fx=FX[cid()];g=!fast&&G[cid()]||null;
+  const[p,t,a]=raw();place=p;label=no();fx=FX[cid()];g=G[cid()]||null;
   if(cid()==='T0.1')sh.append(el('h1','','威士忌‧情人‧糖'));
   if(SOUL.includes(cid()))sh.append(el('span','soul'));
-  lines(sh,s.pre,1);lines(sh,t);acts=a;
+  lines(sh,s.pre,1);lines(sh,t);acts=a;if(old&&cid()==='T0.1')acts=[{l:'接著上次的地方',fn:()=>{s=old;old=null}},{l:'從頭開始',lite:1,fn:()=>{old=null;step()}}];
   if(a[0].k){const key=s.i;if(!s.shuf[key])s.shuf[key]=[0,1,2,3].map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);acts=s.shuf[key].map(i=>a[i])}
-  if(cid()==='T0.1')sh.append(el('p','s','先做五題小測驗，才知道你是誰。大字是小說原句，小字是 Claude 補的。覺得怪就按「記一筆」。'));
  }else if(s.v==='map'){
   place='map';label='鏡子';const left=lit(),nx=nextPiece();
   sh.append(el('h2','',left.length===ORDER[s.who].length?'每一片裡面，都有一個地方。':`還有 ${left.length} 片沒走。`));
@@ -914,7 +911,6 @@ function draw(){
  whoBar();
  paint(place,fx);if(s.v==='card')B.style.setProperty('--open',(s.i/(D[s.deck].length-1||1)).toFixed(2));
  box.append(sh);
- if(s.v==='card'&&s.i===0&&S[place]&&s.deck!=='T')box.append(el('p','s out','聲音：'+S[place]));
  if(g){const a=typeof acts[0]==='string'?{l:acts[0]}:acts[0],end=wait(()=>{const v=AFTER[cid()];if(v&&!still.matches){show(v);later(()=>act(a),1600)}else act(a)});fin=end;
   if(g[0]!=='hold')A1.append(you(el('p','cap',g[1].l||a.l),g[1].l||a.l));
   const t=K[g[0]](g[1],a,end,box,A1);A1.append(el('p','how',HOW[g[0]]));box.append(A1);
@@ -923,9 +919,8 @@ function draw(){
  }else{
   acts.forEach(a=>{const o=typeof a==='string'?{l:a}:a,k=FACE[o.b||o.gd],b=btn(o.l,(o.lite?'lite':'')+(k?' gd face1':''));if(k)b.prepend(face(k));else if(s.v==='card'&&cid()==='L5.2'){b.classList.add('th');b.prepend(face(FACE[o.to]))}if(o.b)A1.className='trio';b.onclick=()=>act(a);A1.append(b)});box.append(A1);
   if(s.v==='card'&&acts.length===1)only=acts[0]}
- [...sh.children,...A1.children].forEach((e,i)=>e.style.setProperty('--n',i));$('look').textContent='看圖';$('look').setAttribute('aria-pressed','false');
- $('no').textContent='';$('no').append(el('b','',label),s.v==='card'&&s.deck.length>1?`${s.i+1}／${D[s.deck].length}`:'');
- $('back').disabled=!hist.length;scrollTo(0,0);save()}
+ [...sh.children,...A1.children].forEach((e,i)=>e.style.setProperty('--n',i));
+scrollTo(0,0);save()}
 function finish(){const e=fate()||Object.keys(END[s.who])[0];s.done[s.who]=1;s.ends={...s.ends,[s.who]:{...s.ends[s.who],[e]:1}};s.v='end';s.e=e;s.j=0}
 /* ───── 摸到哪裡，哪裡就有反應 ───── */
 addEventListener('pointerdown',e=>{const t=$('tap');t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';t.classList.remove('go');void t.offsetWidth;t.classList.add('go')});
@@ -936,39 +931,11 @@ document.querySelector('main').addEventListener('click',e=>{
  if(g){const n=+g.dataset.n;if(g.dataset.go)act({fn:()=>enter(s.who+n)});else{wiggle(g,'no');$('say').textContent=ORDER[s.who].includes(n)?'還沒輪到這一片。先碰發亮的那一片。':PN[s.who]+'沒有去過這裡。'}return}
  if(e.target.closest('button,.play')||!getSelection().isCollapsed)return;
  if(only)act(only);else if(fin)$('box').querySelector('.play,.hold')?.classList.add('hint');else wiggle($('acts'))});
-$('back').onclick=()=>{if(hist.length&&!busy){s=JSON.parse(hist.pop());draw()}};
-addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||([' ','Enter'].includes(e.key)&&e.target.closest?.('button')))return;const b=[...document.querySelectorAll('#acts button')];
- if(['ArrowRight',' ','Enter'].includes(e.key)&&(fin||b.filter(x=>!x.classList.contains('lite')).length===1)){e.preventDefault();fin?fin():b.find(x=>!x.classList.contains('lite')).click()}else if(/^[1-6]$/.test(e.key)&&b[e.key-1]&&!fin)b[e.key-1].click();else if(e.key==='ArrowLeft')$('back').click()});
-/* ───── 只看圖：字先躲起來，再摸一下就回來 ───── */
-const look=on=>{B.classList.toggle('look',on);$('look').textContent=on?'看字':'看圖';$('look').setAttribute('aria-pressed',String(on))};
-$('look').onclick=()=>look(!B.classList.contains('look'));
-addEventListener('click',e=>{if(B.classList.contains('look')&&!e.target.closest('#look')){look(false);e.stopPropagation();e.preventDefault()}},true);
-/* ───── 跳到 ───── */
-const jl=$('jl');
-function jumpList(){jl.textContent='';const w=known()&&s.who;$('jt').textContent=w?'你是'+(nameOf(w)||(w==='L'?'沈＿':'一身灰的他'))+'，要去哪一片？':'先做完測驗';
- if(!w){jl.append(el('p','s','做完五題，才知道你是誰，也才知道你去過哪裡。'));return}
- const r=el('div','row');for(const n of ORDER[w]){const b=el('button','',pname(w,n));b.onclick=()=>{hist.push(JSON.stringify(s));const p=s.path.length?s.path:(setPath(n),s.path);enter(w+n);s.path=p;$('dj').close();draw()};r.append(b)}jl.append(r);
- const z=el('div','row');for(const e in END[w]){const b=el('button','',ITEM[e]);b.onclick=()=>{hist.push(JSON.stringify(s));s.v='end';s.e=e;s.j=1;$('dj').close();draw()};z.append(b)}jl.append(el('p','s','校稿用：直接看結局'),z)}
-const fmark=()=>$('jf').setAttribute('aria-pressed',String(fast));
-$('jf').onclick=()=>{fast=!fast;fmark();draw()};
-$('jump').onclick=()=>{fmark();jumpList();$('dj').showModal()};$('jx').onclick=()=>$('dj').close();
-$('j0').onclick=()=>{hist.push(JSON.stringify(s));s=fresh();$('dj').close();draw()};
-/* ───── 記一筆 ───── */
-const TAGS=['字怪怪的','不像這個人','時空亂了','看不懂','太長','太快'];
-for(const t of TAGS){const b=el('button','',t);b.setAttribute('aria-pressed','false');b.onclick=()=>{tag=tag===t?'':t;marks()};$('tags').append(b)}
-const marks=()=>[...$('tags').children].forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===tag)));
-const here=()=>{const w=s.who?PN[s.who]:'測驗';return `${$('no').querySelector('b').textContent} 號（${w}）`};
-const first=()=>($('box').querySelector('.q,.c,h2')?.textContent||'').slice(0,16);
-const text=()=>notes.map(n=>`${n.at}「${n.f}」${n.tag?'【'+n.tag+'】':''}${n.t}`).join('\n');
-function list(){const u=$('list');u.textContent='';notes.forEach((n,i)=>{const li=el('li'),b=el('button','','拿掉');b.onclick=()=>{notes.splice(i,1);save();list()};li.append(el('span','',`${n.at} ${n.tag} ${n.t}`),b);u.append(li)});$('note').textContent=notes.length?`記一筆 ${notes.length}`:'記一筆'}
-$('note').onclick=()=>{$('nt').textContent='記一筆：'+here();$('txt').value=draft;$('msg').textContent='';list();$('dn').showModal()};
-$('txt').oninput=()=>{draft=$('txt').value;save()};
-$('add').onclick=()=>{const t=$('txt').value.trim();if(!t&&!tag){$('msg').textContent='先選一個，或寫幾個字。';return}notes.push({at:here(),f:first(),tag,t});draft='';tag='';$('txt').value='';marks();save();list();$('msg').textContent='記好了。'};
-$('copy').onclick=async()=>{if(!notes.length){$('msg').textContent='還沒有記任何一筆。';return}try{await navigator.clipboard.writeText(text());$('msg').textContent='複製好了，貼給 Claude 就可以。'}catch{$('txt').value=text();$('txt').select();$('msg').textContent='按 Ctrl+C 複製上面這些字。'}};
-$('nx').onclick=()=>$('dn').close();
+addEventListener('keydown',e=>{if(([' ','Enter'].includes(e.key)&&e.target.closest?.('button')))return;const b=[...document.querySelectorAll('#acts button')];
+ if(['ArrowRight',' ','Enter'].includes(e.key)&&(fin||b.filter(x=>!x.classList.contains('lite')).length===1)){e.preventDefault();fin?fin():b.find(x=>!x.classList.contains('lite')).click()}else if(/^[1-6]$/.test(e.key)&&b[e.key-1]&&!fin)b[e.key-1].click();});
 /* ───── 開始 ───── */
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
-const start=o=>{load(o&&o.s?o:saved);list();draw()};
+const start=o=>{load(o&&o.s?o:saved);if(!(o&&o.s)&&(s.v!=='card'||s.deck!=='T'||s.i)){old=s;s=fresh()}draw()};
 window.claude?.hot?.snapshot?.(()=>dump());
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 
