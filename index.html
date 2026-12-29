@@ -348,6 +348,22 @@ html{overflow-x:clip}
  #acts.trio button{padding:6px 4px!important;font-size:14px}.pic[data-p=lobby] #box .sheet{height:172px;margin-inline:auto;width:max-content}
 }
 .paper.pm{display:grid;gap:10px;padding-inline:18px}.paper.pm .q{font:500 clamp(17px,4.4vw,21px)/1.7 var(--kai);white-space:pre-wrap}.sheet>h2{margin-bottom:2px}.kid[data-p=black] .sheet{margin-block:auto}[data-p=old] .sheet>h2{line-height:32px;padding:0 0 0 5px;margin:0}
+/* 第一頁：右邊只是小小的提醒，主角是左邊那道裂縫 */
+.pic.first #acts{justify-items:start;gap:0}
+.pic.first #acts button{background:none!important;border:0;box-shadow:none!important;border-radius:0;padding:0 6px 0 0;min-height:44px;font-size:15px;letter-spacing:.08em;color:var(--ink);opacity:.72;display:flex;align-items:center;gap:10px;overflow:visible;transition:opacity .4s}
+.pic.first #acts button::before{content:"";width:6px;height:6px;border-radius:50%;background:#fffaf0;box-shadow:0 0 9px 3px #fff8;animation:tipdot 2.6s ease-in-out infinite}
+.pic.first #acts button.lite::before{opacity:0;animation:none}
+.pic.first #acts button:hover{transform:none!important;opacity:1;filter:none!important}@keyframes tipdot{50%{opacity:.3}}
+.crk{position:absolute;inset:0;pointer-events:none;opacity:var(--near,0);transition:opacity .45s ease-out}
+.cam .crk img{opacity:1;transition:none}
+.crk.sky1 img{filter:brightness(.8) contrast(1.55)}.crk.dusk{background:radial-gradient(ellipse 60% 46% at 54% 27%,#0a0e1400 10%,#0a0e14a6 100%)}
+.crk.sky1{-webkit-mask:radial-gradient(ellipse 58% 38% at 55% 26%,#000 8%,#0000 100%);mask:radial-gradient(ellipse 58% 38% at 55% 26%,#000 8%,#0000 100%)}
+.crk.line{mix-blend-mode:screen}
+.crk.line img{filter:blur(.8px) brightness(2.6);animation:crkfl 2.3s ease-in-out infinite}.crk.halo,.crk.wide{mix-blend-mode:screen}.crk.wide img{filter:blur(30px) brightness(5)}.crk.halo img{filter:blur(6px) brightness(3)}
+@keyframes crkfl{0%,100%{opacity:1}38%{opacity:.72}46%{opacity:1}58%{opacity:.82}}
+.crk.spill{inset:-45% -75%;mix-blend-mode:screen;background:radial-gradient(ellipse at 52% 39%,#dfe8ff2e,#cdd9ea1c 26%,#0000 62%);opacity:calc(var(--near,0)*.75)}
+#flash1{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at var(--cx,20%) var(--cy,25%),#fff 0,#f7f9ffee 22%,#dfe8f5aa 48%,#0000 82%)}
+.burst .sheet,.burst #acts{opacity:0!important;transition:opacity .35s}.burst #flash1{opacity:.92;transition:opacity .6s cubic-bezier(.5,0,.8,.5)}
 </style></head><body data-p="sky">
 <div id="bg"></div>
 <div id="stage"></div>
@@ -668,8 +684,8 @@ function draw(){
   const u=el('div','got');for(const[e,nm]of es)if(got[e]){const x=el('span','',nm);x.dataset.e='a';u.append(x)}sh.append(u);if(all)sh.append(el('p','c',字.四人走完));
   const as=w=>()=>{s={...fresh(),...keep(),who:w};enter(w+'0')};
   acts=[...(all?[{l:字.拼鏡子,fn:()=>enter('Z')}]:[]),{l:填(字.再當一次,PN[s.who]),fn:as(s.who)},{l:字.再測驗,lite:1,fn:()=>{s={...fresh(),...keep(),i:1}}},...'MLHW'.split('').filter(w=>w!==s.who&&(all||!s.done[w])).map(w=>({l:填(字.從頭當,PN[w]),lite:1,fn:as(w)}))]}
- whoBar();
- paint(place,fx);if(s.v==='card')B.style.setProperty('--open',(s.i/(D[s.deck].length-1||1)).toFixed(2));
+ whoBar();const first=s.v==='card'&&cid()==='T0.1';B.classList.remove('burst');ST.style.setProperty('--near',0);
+ paint(place,fx);B.classList.toggle('first',first);if(first)crackUp();if(s.v==='card')B.style.setProperty('--open',(s.i/(D[s.deck].length-1||1)).toFixed(2));
  box.append(sh);
  if(g){const a=typeof acts[0]==='string'?{l:acts[0]}:acts[0],rv=REEL[cid()]&&reel(REEL[cid()]),end=wait(()=>{if(rv)return roll('',()=>act(a),rv);const v=AFTER[cid()];if(v&&!still.matches){show(v);later(()=>act(a),1600)}else act(a)});fin=end;
   if(g[0]!=='hold')A1.append(you(el('p','cap',g[1].l||a.l),g[1].l||a.l));
@@ -690,7 +706,16 @@ document.querySelector('main').addEventListener('click',e=>{
  if(g){const n=g.dataset.n;if(g.dataset.go)act({fn:()=>enter(s.who+n)});else{wiggle(g,'no');$('say').textContent=!n?填(字.沒去過,PN[s.who]):s.seen[s.who+n]?字.已走過:gone(n)?字.不經過:字.還沒輪到}return}
  if(e.target.closest('button,.play')||!getSelection().isCollapsed)return;
  if(film)film();else if(rolling)rolling();else if(only)act(only);else if(fin)$('box').querySelector('.play,.hold,.tapme')?.classList.add('hint');else wiggle($('acts'))});
-addEventListener('click',e=>{if(e.target.closest?.('main,button'))return;if(film)film();else if(rolling)rolling()});   // 電腦上圖在左邊，點圖也算
+addEventListener('click',e=>{if(e.target.closest?.('main,button'))return;if(film)film();else if(rolling)rolling();else if(onSky(e))burst()});   // 電腦上圖在左邊，點圖也算
+/* 第一頁：天空那道細縫真的碰得到，滑過去游標會變成手 */
+const onSky=e=>{if(s?.v!=='card'||cid()!=='T0.1'||!now||e.target.closest?.('main,button'))return false;const r=now.fr.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
+addEventListener('pointermove',e=>{document.documentElement.style.cursor=onSky(e)?'pointer':'';if(e.pointerType!=='touch')ST.style.setProperty('--near',nearOf(e).toFixed(3))});
+/* 越靠近裂縫，光越大；點下去，光整個漫開，才走進去 */
+const CRK=[[66,0],[61,10],[55,24],[50.5,33],[47,43],[41.5,56]];
+function crackUp(){if(!now||now.cam.querySelector('.crk'))return;for(const c of['sky1','dusk','spill','wide','halo','line']){const d=el('div','crk '+c);if(c!=='spill'&&c!=='dusk'){const m=new Image();m.alt='';m.src=c==='sky1'?'img/sky.webp':'img/sky-crack.webp';d.append(m)}now.cam.append(d)}const f=el('div');f.id='flash1';ST.append(f)}
+function nearOf(e){if(!onSky(e))return 0;const r=now.cam.getBoundingClientRect(),x=e.clientX,y=e.clientY;let d=1e9;for(let i=1;i<CRK.length;i++){const[a,b]=CRK[i-1],[c,g]=CRK[i],ax=r.x+a/100*r.width,ay=r.y+b/100*r.height,vx=(c-a)/100*r.width,vy=(g-b)/100*r.height,k=Math.max(0,Math.min(1,((x-ax)*vx+(y-ay)*vy)/(vx*vx+vy*vy)));d=Math.min(d,Math.hypot(x-ax-k*vx,y-ay-k*vy))}return Math.max(.12,Math.min(1,1.12-d/(r.width*.5)))}
+function burst(){if(B.classList.contains('burst'))return;const r=now.cam.getBoundingClientRect(),go=()=>$('acts').querySelector('button').click();if(still.matches)return go();ST.style.setProperty('--cx',r.x+r.width*.55+'px');ST.style.setProperty('--cy',r.y+r.height*.24+'px');ST.style.setProperty('--near',1);B.classList.add('burst');later(go,620)}
+addEventListener('click',()=>{document.documentElement.style.cursor=''});
 addEventListener('keydown',e=>{if(([' ','Enter'].includes(e.key)&&e.target.closest?.('button')))return;const b=[...document.querySelectorAll('#acts button')];
  if(['ArrowRight',' ','Enter'].includes(e.key)&&(fin||b.filter(x=>!x.classList.contains('lite')).length===1)){e.preventDefault();fin?fin():b.find(x=>!x.classList.contains('lite')).click()}else if(/^[1-6]$/.test(e.key)&&b[e.key-1]&&!fin)b[e.key-1].click();});
 /* ───── 開始 ───── */
